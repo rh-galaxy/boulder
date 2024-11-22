@@ -197,6 +197,12 @@ bool C_Global::FindDataPath(const char *szDataFile)
 			pFile = fopen(szPath, "rb");
 		}
 		if (!pFile) {
+			sprintf(szDataPath, "/usr/share/boulder-game");
+			FixPath(szDataPath);
+			sprintf(szPath, "%s/%s", szDataPath, szDataFile);
+			pFile = fopen(szPath, "rb");
+		}
+		if (!pFile) {
 			szDataPath[0] = 0;
 		}
 		if (pFile) fclose(pFile);
