@@ -267,6 +267,7 @@ bool C_TargaImg::Save(const char *szFilename, C_Image *pSrc, bool bFlip)
 	} \
 }
 
+#define COMPRESSED_SAFETY (256*1024)
 bool C_TargaImg::SaveCompressed(const char *szFilename, C_Image *pSrc, bool bFlip)
 {
 	S_TargaHeader stHeader;
@@ -321,7 +322,7 @@ bool C_TargaImg::SaveCompressed(const char *szFilename, C_Image *pSrc, bool bFli
 	pImg->GetLineSizeInfo(&iWidthBytes, &iLineBytes, NULL);
 
 	uint8_t *pDstBuf, *pDstBufCpy;
-	pDstBufCpy = pDstBuf = new uint8_t[iWidthBytes * iHeight]; //get temp mem
+	pDstBufCpy = pDstBuf = new uint8_t[iWidthBytes * iHeight+ COMPRESSED_SAFETY]; //get temp mem
 
 	int iPixelSize = (iPixelfmt & 0x0f);
 	for(int y=0; y<iHeight; y++) {

@@ -8,11 +8,11 @@ https://rh-galaxy.itch.io/boulder
 Software:
 1. Install Visual Studio
    https://visualstudio.microsoft.com/vs/older-downloads/
-   Select "Visual Studio Community 2019"
+   Select "Visual Studio Community 2022"
 
 Building:
 1. Open
-   build/windows/Boulder.sln with VC2019 or
+   build/windows/Boulder.sln with VC2022 or
    newer and upgrade
 2. Select build configuration and platform (x86 or x64)
 3. Build all (F7)

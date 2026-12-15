@@ -22,7 +22,7 @@
 
 class C_Converter;
 #ifdef _IMAGE_USE_SDL
-#include <SDL.h>
+#include <SDL3/SDL.h>
 class C_GraphWrapper;
 #endif
 

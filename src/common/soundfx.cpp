@@ -1,6 +1,6 @@
 // C_Sound
 
-//a public domain SDL2 class to output wave and .ogg sounds using part of the portaudio library
+//a public domain SDL3 class to output wave and .ogg sounds using part of the portaudio library
 // and http://www.nothings.org/stb_vorbis/.
 //supports windows linux and mac.
 //useful in a game for example, where you have control over what sound files you play.
@@ -32,8 +32,7 @@ void C_Sound::SetPanning(void *pChannel, float fPanning) {}
 #ifdef _SDL_SOUND_
 
 #ifdef WIN32
-#pragma comment(lib, "SDL2.lib")
-#pragma comment(lib, "SDL2main.lib")
+#pragma comment(lib, "SDL3.lib")
 #endif
 
 #include "fileresource.h"
@@ -52,21 +51,20 @@ C_Sound::~C_Sound()
 	Free();
 }
 
-void C_Sound::AudioCallback(void* userdata, Uint8* stream, int len)
+void C_Sound::AudioCallback(void* userdata, SDL_AudioStream* stream, int additional, int total)
 {
 	int i, j;
 
 	C_Sound *pSnd = C_Sound::GetSoundObject();
 
 	//reset
-	int error = len % 4;
+	int error = additional % 4;
 	if (error != 0) return;
+	if (additional > sizeof(pSnd->m_aTmpBuffer)) additional = sizeof(pSnd->m_aTmpBuffer);
 
-	SDL_LockAudioDevice(pSnd->m_audioDeviceID);
-
-	len /= 4;
-	for (i = 0; i < len*2; i++) {
-		((int16_t*)stream)[i] = 0;
+	additional /= 4;
+	for (i = 0; i < additional*2; i++) {
+		pSnd->m_aTmpBuffer[i] = 0;
 	}
 
 	for (j = 0; j < MAX_CHANNELS; j++) {
@@ -78,7 +76,7 @@ void C_Sound::AudioCallback(void* userdata, Uint8* stream, int len)
 
 			if (pSnd->m_pSounds[idx].iType == 0) {
 				//sound data is wave
-				for (i = 0; i < len; i++) {
+				for (i = 0; i < additional; i++) {
 					//full fade out over this buffer, then stop (reaches 5% of volume in 300 samples)
 					if (pCh->bStopping) pCh->fFadeOut *= 0.99f;
 
@@ -91,8 +89,8 @@ void C_Sound::AudioCallback(void* userdata, Uint8* stream, int len)
 					if (iSR > 32767) iSR = 32767;
 					if (iSR < -32767) iSR = -32767;
 
-					((int16_t*)stream)[i * 2 + 0] += iSL;
-					((int16_t*)stream)[i * 2 + 1] += iSR;
+					pSnd->m_aTmpBuffer[i * 2 + 0] += iSL;
+					pSnd->m_aTmpBuffer[i * 2 + 1] += iSR;
 
 					pCh->iInPos += 1;
 					if (pCh->iInPos >= pSnd->m_pSounds[idx].iLength) {
@@ -108,7 +106,7 @@ void C_Sound::AudioCallback(void* userdata, Uint8* stream, int len)
 
 				//consume the input queue
 				int iLength = PaUtil_GetRingBufferReadAvailable(&pCh->rBufToRT);
-				if (iLength >= len * 2) iLength = len * 2;
+				if (iLength >= additional * 2) iLength = additional * 2;
 				PaUtil_ReadRingBuffer(&pCh->rBufToRT, &pSnd->m_aBuf1[0], iLength);
 
 				for (i = 0; i < iLength / 2; i++) {
@@ -125,9 +123,8 @@ void C_Sound::AudioCallback(void* userdata, Uint8* stream, int len)
 					if (iSR > 32767) iSR = 32767;
 					if (iSR < -32767) iSR = -32767;
 
-					((int16_t*)stream)[i * 2 + 0] += iSL;
-					((int16_t*)stream)[i * 2 + 1] += iSR;
-
+					pSnd->m_aTmpBuffer[i * 2 + 0] += iSL;
+					pSnd->m_aTmpBuffer[i * 2 + 1] += iSR;
 				}
 				if (pCh->bEndReached) {
 					if (!pCh->bLooping) {
@@ -141,36 +138,31 @@ void C_Sound::AudioCallback(void* userdata, Uint8* stream, int len)
 		}
 	}
 
+	SDL_PutAudioStreamData(stream, pSnd->m_aTmpBuffer, additional*4);
+
 	//disk writer (breaks the rule of doing as little as possible in this callback)
 	if (pSnd->m_pFile) {
-		pSnd->m_stHeader.iTotLength += len * 4;
-		fwrite(stream, len * 4, 1, pSnd->m_pFile);
+		pSnd->m_stHeader.iTotLength += additional * 4;
+		fwrite(pSnd->m_aTmpBuffer, additional * 4, 1, pSnd->m_pFile);
 	}
-
-	SDL_UnlockAudioDevice(pSnd->m_audioDeviceID);
 }
 
 bool C_Sound::Init(char* szDiskWriteFilename)
 {
 	HandleDiskWriterInit(szDiskWriteFilename);
 
-	SDL_AudioSpec wantedSpec, obtainedSpec;
+	SDL_AudioSpec wantedSpec;
 	wantedSpec.freq = 44100;
-	wantedSpec.format = AUDIO_S16LSB;
+	wantedSpec.format = SDL_AUDIO_S16LE;
 	wantedSpec.channels = 2;
-	wantedSpec.samples = 4096;
-	wantedSpec.callback = AudioCallback;
-	wantedSpec.userdata = this;
-	wantedSpec.padding = 0;
-	wantedSpec.silence = 0;
-	wantedSpec.size = 16384;
 
-	m_audioDeviceID = SDL_OpenAudioDevice(NULL, 0, &wantedSpec, &obtainedSpec, 0);
-	if (m_audioDeviceID == 0) {
+	SDL_AudioStream *stream = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &wantedSpec, AudioCallback, NULL);
+	if (!stream) {
 		printf("Failed to open audio device: %s\n", SDL_GetError());
 		return false;
 	}
-	SDL_PauseAudioDevice(m_audioDeviceID, 0);
+
+	SDL_ResumeAudioStreamDevice(stream);
 
 	//start update thread
 	m_bThreadDone = false;

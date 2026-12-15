@@ -51,14 +51,12 @@ restart
 
 Open a terminal
 > (sudo apt-get install libglu1-mesa-dev mesa-common-dev)  (for fnt_comp utility)
-> (sudo apt-get install libsdl2-2.0-0)
-> (sudo apt-get install libsdl2-dev)
 
 6. Check out and build
 
 In the terminal stand in the folder you want to checkout to
-> unzip boulder-1.01.zip
-> cd boulder-1.01/build/linux
+> unzip boulder-2.00.zip
+> cd boulder-2.00/build/linux
 > make all
 > make install
 > cd ../../exe/linux_<os_type> (Replace <os_type> with your installed linux type, either x86 or x64)

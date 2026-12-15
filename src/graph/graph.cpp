@@ -1,6 +1,6 @@
 // C_GraphWrapper
 
-//class to init and use SDL on different OS
+//class to init and use SDL3 on different OS
 // supports windows, mac and linux.
 
 #include "graph.h"
@@ -55,12 +55,11 @@ bool C_GraphWrapper::KillWindow()
 }
 
 RESIZECALLBACKTYPE C_GraphWrapper::s_pResizeCallback = NULL;
-int C_GraphWrapper::resizingEventWatcher(void* data, SDL_Event* event)
+bool C_GraphWrapper::resizingEventWatcher(void* data, SDL_Event* event)
 {
-	if (s_pResizeCallback == NULL) return 0;
+	if (s_pResizeCallback == NULL) return false;
 
-	if (event->type == SDL_WINDOWEVENT &&
-		event->window.event == SDL_WINDOWEVENT_RESIZED) {
+	if (event->type == SDL_EVENT_WINDOW_RESIZED) {
 		SDL_Window* win = SDL_GetWindowFromID(event->window.windowID);
 		if (win == (SDL_Window*)data) {
 			int w, h;
@@ -69,7 +68,7 @@ int C_GraphWrapper::resizingEventWatcher(void* data, SDL_Event* event)
 			s_pResizeCallback();
 		}
 	}
-	return 0;
+	return false;
 }
 void C_GraphWrapper::SetLiveResizeCallback(RESIZECALLBACKTYPE call)
 {
@@ -95,27 +94,26 @@ bool C_GraphWrapper::SetMode(int iWidth, int iHeight, bool bFullScreen, bool bRe
 	m_iWidth = iWidth;
 	m_iHeight = iHeight;
 
-	if (SDL_Init(SDL_INIT_VIDEO) < 0)
+	if (!SDL_Init(SDL_INIT_VIDEO))
 	{
 		return false;
 	}
 
-	SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "1");
-
-	if (!(m_pWindow = SDL_CreateWindow("SDL UNTITLED", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
-		m_iWidth, m_iHeight, (bResize ? SDL_WINDOW_RESIZABLE : 0) | SDL_WINDOW_SHOWN)))
+	if (!(m_pWindow = SDL_CreateWindow("SDL UNTITLED",
+		m_iWidth, m_iHeight, (bResize ? SDL_WINDOW_RESIZABLE : 0) | SDL_WINDOW_INPUT_FOCUS)))
 	{
 		return false;
 	}
 
 	SDL_AddEventWatch(resizingEventWatcher, m_pWindow);
 
-	m_pRenderer = SDL_CreateRenderer(m_pWindow, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+	m_pRenderer = SDL_CreateRenderer(m_pWindow, NULL);
 	//checking for SDL initialization error
 	//const char* sdl_error = SDL_GetError();
 	//if (*sdl_error != '\0') {
 	//	return false;
 	//} //on linux we get "That operation is not supported" - but it still works
+	SDL_SetRenderVSync(m_pRenderer, 1);
 
 	C_Image::SetDefaultFormat(_RGBA8888); //make the image class operate with RGBA as in SDL
 
@@ -199,17 +197,17 @@ SDL_Texture* C_GraphWrapper::LoadTexture(C_Image* pSrcImg)
 		case 1: break; //no support
 		case 2: break; //not yet
 		case 3:
-			surf8 = SDL_CreateRGBSurfaceWithFormatFrom((void*)pBuf, iWidth, iHeight, 24, iWidth * 3, SDL_PIXELFORMAT_RGB24);
+			surf8 = SDL_CreateSurfaceFrom(iWidth, iHeight, SDL_PIXELFORMAT_RGB24, (void*)pBuf, iWidth * 3);
 			break;
 		case 4:
-			surf8 = SDL_CreateRGBSurfaceWithFormatFrom((void*)pBuf, iWidth, iHeight, 32, iWidth * 4, SDL_PIXELFORMAT_RGBA32);
+			surf8 = SDL_CreateSurfaceFrom(iWidth, iHeight, SDL_PIXELFORMAT_RGBA32, (void*)pBuf, iWidth * 4);
 			break;
 		}
 
 		if (surf8)
 		{
 			texture = SDL_CreateTextureFromSurface(m_pRenderer, surf8);
-			SDL_FreeSurface(surf8);
+			SDL_DestroySurface(surf8);
 		}
 		else
 		{
@@ -219,6 +217,7 @@ SDL_Texture* C_GraphWrapper::LoadTexture(C_Image* pSrcImg)
 		}
 	}
 
+	SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST);
 	return texture;
 }
 
@@ -254,12 +253,10 @@ void C_GraphWrapper::FreeTextureAbs(SDL_Texture* hTexture)
 
 bool C_GraphWrapper::Blt(SDL_Texture* hTexture, int iW, int iH, int iX, int iY, bool bTransparent)
 {
-	int iWidth, iHeight;
-
-	if (SDL_QueryTexture(hTexture, NULL, NULL, &iWidth, &iHeight) < 0)
-	{
+	if (!hTexture)
 		return false;
-	}
+
+	int iWidth = hTexture->w, iHeight = hTexture->h;
 	if (iWidth <= 0 || iHeight <= 0)
 		return false; //texture size not supported
 
@@ -272,34 +269,32 @@ bool C_GraphWrapper::Blt(SDL_Texture* hTexture, int iW, int iH, int iX, int iY, 
 	SDL_SetTextureAlphaMod(hTexture, Uint8(m_stBltColor.a * 255));
 	SDL_SetTextureColorMod(hTexture, Uint8(m_stBltColor.r * 255), Uint8(m_stBltColor.g * 255), Uint8(m_stBltColor.b * 255));
 
-	SDL_Rect dst_r, src_r;
+	SDL_FRect dst_r, src_r;
 	src_r.x = 0;
 	src_r.y = 0;
-	src_r.w = iW;
-	src_r.h = iH;
-	dst_r.x = iX;
-	dst_r.y = iY;
-	dst_r.w = iW;
-	dst_r.h = iH;
+	src_r.w = (float)iW;
+	src_r.h = (float)iH;
+	dst_r.x = (float)iX;
+	dst_r.y = (float)iY;
+	dst_r.w = (float)iW;
+	dst_r.h = (float)iH;
 
-	SDL_RenderSetViewport(m_pRenderer, NULL);
+	SDL_SetRenderViewport(m_pRenderer, NULL);
 	//render texture to screen
-	SDL_RenderCopy(m_pRenderer, hTexture, &src_r, &dst_r);
+	SDL_RenderTexture(m_pRenderer, hTexture, &src_r, &dst_r);
 
 	return true;
 }
 
 bool C_GraphWrapper::Blt(SDL_Texture* hTexture, int iW, int iH, S_Rect* pSrcRect, int iX, int iY, bool bTransparent)
 {
+	if (!hTexture)
+		return false;
+
 	if (pSrcRect == NULL)
 		return Blt(hTexture, iW, iH, iX, iY, bTransparent);
 
-	int iWidth, iHeight;
-
-	if (SDL_QueryTexture(hTexture, NULL, NULL, &iWidth, &iHeight) < 0)
-	{
-		return false;
-	}
+	int iWidth = hTexture->w, iHeight = hTexture->h;
 	if (iWidth <= 0 || iHeight <= 0)
 		return false; //texture size not supported
 
@@ -309,34 +304,31 @@ bool C_GraphWrapper::Blt(SDL_Texture* hTexture, int iW, int iH, S_Rect* pSrcRect
 	SDL_SetTextureAlphaMod(hTexture, Uint8(m_stBltColor.a * 255));
 	SDL_SetTextureColorMod(hTexture, Uint8(m_stBltColor.r * 255), Uint8(m_stBltColor.g * 255), Uint8(m_stBltColor.b * 255));
 
-	SDL_Rect dst_r, src_r;
-	src_r.x = pSrcRect->x;
-	src_r.y = pSrcRect->y;
-	src_r.w = pSrcRect->width;
-	src_r.h = pSrcRect->height;
-	dst_r.x = iX;
-	dst_r.y = iY;
-	dst_r.w = pSrcRect->width;
-	dst_r.h = pSrcRect->height;
+	SDL_FRect dst_r, src_r;
+	src_r.x = (float)pSrcRect->x;
+	src_r.y = (float)pSrcRect->y;
+	src_r.w = (float)pSrcRect->width;
+	src_r.h = (float)pSrcRect->height;
+	dst_r.x = (float)iX;
+	dst_r.y = (float)iY;
+	dst_r.w = (float)pSrcRect->width;
+	dst_r.h = (float)pSrcRect->height;
 
-	SDL_RenderSetViewport(m_pRenderer, NULL);
+	SDL_SetRenderViewport(m_pRenderer, NULL);
 	//render texture to screen
-	SDL_RenderCopy(m_pRenderer, hTexture, &src_r, &dst_r);
+	SDL_RenderTexture(m_pRenderer, hTexture, &src_r, &dst_r);
 
 	return true;
 }
 
 bool C_GraphWrapper::Blt(SDL_Texture* hTexture, int iW, int iH, S_Rect* pSrcRect, S_Rect* pDstRect, bool bTransparent)
 {
+	if (!hTexture)
+		return false;
 	if (pDstRect == NULL)
 		return false;
 
-	int iWidth, iHeight;
-
-	if (SDL_QueryTexture(hTexture, NULL, NULL, &iWidth, &iHeight) < 0)
-	{
-		return false;
-	}
+	int iWidth = hTexture->w, iHeight = hTexture->h;
 	if (iWidth <= 0 || iHeight <= 0)
 		return false; //texture size not supported
 
@@ -346,27 +338,27 @@ bool C_GraphWrapper::Blt(SDL_Texture* hTexture, int iW, int iH, S_Rect* pSrcRect
 	SDL_SetTextureAlphaMod(hTexture, Uint8(m_stBltColor.a * 255));
 	SDL_SetTextureColorMod(hTexture, Uint8(m_stBltColor.r * 255), Uint8(m_stBltColor.g * 255), Uint8(m_stBltColor.b * 255));
 
-	SDL_Rect dst_r, src_r;
+	SDL_FRect dst_r, src_r;
 	if (pSrcRect) {
-		src_r.x = pSrcRect->x;
-		src_r.y = pSrcRect->y;
-		src_r.w = pSrcRect->width;
-		src_r.h = pSrcRect->height;
+		src_r.x = (float)pSrcRect->x;
+		src_r.y = (float)pSrcRect->y;
+		src_r.w = (float)pSrcRect->width;
+		src_r.h = (float)pSrcRect->height;
 	}
 	else {
 		src_r.x = 0;
 		src_r.y = 0;
-		src_r.w = iW;
-		src_r.h = iH;
+		src_r.w = (float)iW;
+		src_r.h = (float)iH;
 	}
-	dst_r.x = pDstRect->x;
-	dst_r.y = pDstRect->y;
-	dst_r.w = pDstRect->width;
-	dst_r.h = pDstRect->height;
+	dst_r.x = (float)pDstRect->x;
+	dst_r.y = (float)pDstRect->y;
+	dst_r.w = (float)pDstRect->width;
+	dst_r.h = (float)pDstRect->height;
 
-	SDL_RenderSetViewport(m_pRenderer, NULL);
+	SDL_SetRenderViewport(m_pRenderer, NULL);
 	//render texture to screen
-	SDL_RenderCopy(m_pRenderer, hTexture, &src_r, &dst_r);
+	SDL_RenderTexture(m_pRenderer, hTexture, &src_r, &dst_r);
 
 	return true;
 }
@@ -416,7 +408,7 @@ void C_GraphWrapper::Line(int iX, int iY, int iX2, int iY2, float fWidth, bool b
 {
 	if (bTransparent) SDL_SetRenderDrawBlendMode(m_pRenderer, SDL_BLENDMODE_BLEND);
 	else SDL_SetRenderDrawBlendMode(m_pRenderer, SDL_BLENDMODE_NONE);
-	SDL_RenderDrawLine(m_pRenderer, iX, iY, iX2, iY2);
+	SDL_RenderLine(m_pRenderer, (float)iX, (float)iY, (float)iX2, (float)iY2);
 }
 
 void C_GraphWrapper::Rect(S_Rect* pDstRect, bool bTransparent)
@@ -424,7 +416,7 @@ void C_GraphWrapper::Rect(S_Rect* pDstRect, bool bTransparent)
 	if (bTransparent) SDL_SetRenderDrawBlendMode(m_pRenderer, SDL_BLENDMODE_BLEND);
 	else SDL_SetRenderDrawBlendMode(m_pRenderer, SDL_BLENDMODE_NONE);
 	if (pDstRect) {
-		SDL_Rect r = { pDstRect->x, pDstRect->y, pDstRect->width, pDstRect->height };
+		SDL_FRect r = { (float)pDstRect->x, (float)pDstRect->y, (float)pDstRect->width, (float)pDstRect->height };
 		SDL_RenderFillRect(m_pRenderer, &r);
 	}
 	else SDL_RenderFillRect(m_pRenderer, NULL);
@@ -432,7 +424,7 @@ void C_GraphWrapper::Rect(S_Rect* pDstRect, bool bTransparent)
 
 void C_GraphWrapper::Circle(int x, int y, int iRadius, bool bTransparent)
 {
-	SDL_Color c = { Uint8(m_stDrawColor.r * 255), Uint8(m_stDrawColor.g * 255), Uint8(m_stDrawColor.b * 255), Uint8(m_stDrawColor.a * 255) };
+	SDL_FColor c = { m_stDrawColor.r, m_stDrawColor.g, m_stDrawColor.b, m_stDrawColor.a };
 	SDL_Vertex v[29];
 	int i = 0;
 	int idx[3 * 28];
@@ -464,23 +456,23 @@ void C_GraphWrapper::SetClippingRect(S_Rect* pRect)
 		dst_r.w = pRect->width;
 		dst_r.h = pRect->height;
 
-		SDL_RenderSetClipRect(m_pRenderer, &dst_r);
+		SDL_SetRenderClipRect(m_pRenderer, &dst_r);
 	}
 	else {
-		SDL_RenderSetClipRect(m_pRenderer, NULL);
+		SDL_SetRenderClipRect(m_pRenderer, NULL);
 	}
 }
 
 
 #include "targa.h"
-bool C_GraphWrapper::SaveRenderedToTGA(char* szFilename, S_Rect* pRect, S_Color* pTranspCol)
+bool C_GraphWrapper::SaveRenderedToTGA(const char* szFilename, S_Rect* pRect, S_Color* pTranspCol)
 {
 	bool bResult = false;
 
 	//save image
 	C_Image* pImageObj = GetRenderedAsImage(pRect, pTranspCol);
 	if (pImageObj) {
-		bResult = C_TargaImg::SaveCompressed(szFilename, pImageObj, true);
+		bResult = C_TargaImg::SaveCompressed(szFilename, pImageObj, false);
 		delete pImageObj;
 	}
 
@@ -499,32 +491,56 @@ C_Image* C_GraphWrapper::GetRenderedAsImage(S_Rect* pRect, S_Color* pTranspCol)
 
 	//get image
 	uint32_t iBytesNeeded = stRect.width * stRect.height * (bUseTransparent ? 4 : 3);
-	SDL_PixelFormatEnum iPixelFmt = bUseTransparent ? SDL_PixelFormatEnum::SDL_PIXELFORMAT_RGBA32 : SDL_PixelFormatEnum::SDL_PIXELFORMAT_RGB24;
 	uint8_t* pData = new uint8_t[iBytesNeeded]; //allocate memory for storing the image
 	SDL_Rect r = { stRect.x, stRect.y, stRect.width, stRect.height };
-	SDL_RenderReadPixels(m_pRenderer, &r, iPixelFmt, pData, r.w * (bUseTransparent ? 4 : 3));
+	SDL_Surface *s = SDL_RenderReadPixels(m_pRenderer, &r);
 
+	SDL_LockSurface(s);
 	//process image
-	C_Image* pImageObj = new C_Image(stRect.width, stRect.height, bUseTransparent ? _RGBA8888 : _RGB888, pData);
+	C_Image* pImageObj = NULL;
+	if (s->format == SDL_PIXELFORMAT_ARGB8888) pImageObj = new C_Image(stRect.width, stRect.height, bUseTransparent ? _BGRA8888 : _BGR888, pData);
+	else if (s->format == SDL_PIXELFORMAT_ABGR8888) pImageObj = new C_Image(stRect.width, stRect.height, bUseTransparent ? _RGBA8888 : _RGB888, pData);
 	if (pImageObj) {
+		//copy image rect
+		int x, y;
+		int lineBytes, widthBytes, paddingBytes;
+		AllPtrType pBuf, pBufSurface;
+		pBufSurface.vptr = s->pixels;
+		pImageObj->GetBufferMemory(&pBuf.u8ptr);
+		pImageObj->GetLineSizeInfo(&widthBytes, &lineBytes, &paddingBytes);
+		for (y = 0; y < stRect.height; y++) {
+			if (bUseTransparent) {
+				for (x = 0; x < stRect.width; x++) {
+					pBuf.u32ptr[x] = pBufSurface.u32ptr[x];
+				}
+			} else {
+				for (x = 0; x < stRect.width; x++) {
+					pBuf.u8ptr[x*3+0] = pBufSurface.u8ptr[x*4+0];
+					pBuf.u8ptr[x*3+1] = pBufSurface.u8ptr[x*4+1];
+					pBuf.u8ptr[x*3+2] = pBufSurface.u8ptr[x*4+2];
+				}
+			}
+			pBuf.u8ptr += lineBytes;
+			pBufSurface.u8ptr += s->pitch;
+		}
+		//fix transparancy
 		if (bUseTransparent) {
+			pImageObj->GetBufferMemory(&pBuf.u8ptr);
 			uint32_t iTransparentCol = pTranspCol->r | (pTranspCol->g << 8) | (pTranspCol->b << 16);
 			//set alpha channel to 0 for all pixels in image that match iTransparentCol
-			int x, y, iPad;
-			AllPtrType pBuf;
-			pImageObj->GetBufferMemory(&pBuf.u8ptr);
-			pImageObj->GetLineSizeInfo(NULL, NULL, &iPad);
 			for (y = 0; y < stRect.height; y++) {
 				for (x = 0; x < stRect.width; x++) {
 					if ((*pBuf.u32ptr & 0x00ffffff) == iTransparentCol) *pBuf.u32ptr = 0x00000000;
 					pBuf.u32ptr++;
 				}
-				*pBuf.u8ptr += iPad;
+				*pBuf.u8ptr += paddingBytes;
 			}
 		}
 		pImageObj->m_bUsermem = false; //make allocated memory belong to the object
 	}
 	else delete[] pData;
+	SDL_UnlockSurface(s);
+	SDL_DestroySurface(s);
 
 	return pImageObj;
 }

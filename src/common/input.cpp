@@ -30,21 +30,17 @@ C_Control::C_Control()
 	InitAsciiLookup();
 	memset(m_acKBuf, 0, sizeof(m_acKBuf));
 
-	m_dCurX = 0, m_dCurY = 0;
-	m_dStepX = 0, m_dStepY = 0;
+	m_dCurX = 0; m_dCurY = 0;
+	m_dStepX = 0; m_dStepY = 0;
 
 	m_hController = NULL;
-	
+
+	int nGamepads = 0;
 	SDL_SetHint(SDL_HINT_JOYSTICK_THREAD, "1"); //apparently needed in windows 11
-	SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER);
-	int nJoysticks = SDL_NumJoysticks();
-	for (int i = 0; i < nJoysticks; i++) {
-		//const char *name = SDL_JoystickNameForIndex(i);
-		if (SDL_IsGameController(i)) {
-			m_hController = SDL_GameControllerOpen(i);
-			break;
-		}
-	}
+	SDL_InitSubSystem(SDL_INIT_GAMEPAD);
+	SDL_JoystickID *padIDs = SDL_GetGamepads(&nGamepads);
+	if(nGamepads>=1) m_hController = SDL_OpenGamepad(padIDs[0]);
+	SDL_free(padIDs);
 
 	m_iMStateXBufLast = m_iMStateYBufLast = 0;
 	m_iMStateXBufLast2 = m_iMStateYBufLast2 = 0;
@@ -56,14 +52,14 @@ C_Control::C_Control()
 
 void C_Control::DisableGamepad()
 {
-	if (m_hController != NULL) SDL_GameControllerClose(m_hController);
+	if (m_hController != NULL) SDL_CloseGamepad(m_hController);
 	m_hController = NULL;
 }
 
 C_Control::~C_Control()
 {
-	if(m_hController != NULL) SDL_GameControllerClose(m_hController);
-	SDL_QuitSubSystem(SDL_INIT_GAMECONTROLLER);
+	if(m_hController != NULL) SDL_CloseGamepad(m_hController);
+	SDL_QuitSubSystem(SDL_INIT_GAMEPAD);
 
 	delete m_pMouseEvents;
 	delete m_pTimer;
@@ -291,30 +287,30 @@ void C_Control::Update()
 	m_iMWheelStateBuf = 0;
 
 	//gamepad
-	if(m_hController != NULL && SDL_GameControllerGetAttached(m_hController)) {
-		SDL_GameControllerUpdate();
+	if(m_hController != NULL && SDL_GamepadConnected(m_hController)) {
+		SDL_UpdateGamepads();
 
 		//get state to m_stJState
-		m_stJState.iX = SDL_GameControllerHasAxis(m_hController, SDL_CONTROLLER_AXIS_LEFTX) ? SDL_GameControllerGetAxis(m_hController, SDL_CONTROLLER_AXIS_LEFTX) : 0;
-		m_stJState.iY = SDL_GameControllerHasAxis(m_hController, SDL_CONTROLLER_AXIS_LEFTY) ? SDL_GameControllerGetAxis(m_hController, SDL_CONTROLLER_AXIS_LEFTY) : 0;
-		m_stJState.iX2 = SDL_GameControllerHasAxis(m_hController, SDL_CONTROLLER_AXIS_RIGHTX) ? SDL_GameControllerGetAxis(m_hController, SDL_CONTROLLER_AXIS_RIGHTX) : 0;
-		m_stJState.iY2 = SDL_GameControllerHasAxis(m_hController, SDL_CONTROLLER_AXIS_RIGHTY) ? SDL_GameControllerGetAxis(m_hController, SDL_CONTROLLER_AXIS_RIGHTY) : 0;
-		m_stJState.iTrigger = SDL_GameControllerHasAxis(m_hController, SDL_CONTROLLER_AXIS_TRIGGERLEFT) ? SDL_GameControllerGetAxis(m_hController, SDL_CONTROLLER_AXIS_TRIGGERLEFT) : 0;
-		m_stJState.iTrigger2 = SDL_GameControllerHasAxis(m_hController, SDL_CONTROLLER_AXIS_TRIGGERRIGHT) ? SDL_GameControllerGetAxis(m_hController, SDL_CONTROLLER_AXIS_TRIGGERRIGHT) : 0;
+		m_stJState.iX = SDL_GamepadHasAxis(m_hController, SDL_GAMEPAD_AXIS_LEFTX) ? SDL_GetGamepadAxis(m_hController, SDL_GAMEPAD_AXIS_LEFTX) : 0;
+		m_stJState.iY = SDL_GamepadHasAxis(m_hController, SDL_GAMEPAD_AXIS_LEFTY) ? SDL_GetGamepadAxis(m_hController, SDL_GAMEPAD_AXIS_LEFTY) : 0;
+		m_stJState.iX2 = SDL_GamepadHasAxis(m_hController, SDL_GAMEPAD_AXIS_RIGHTX) ? SDL_GetGamepadAxis(m_hController, SDL_GAMEPAD_AXIS_RIGHTX) : 0;
+		m_stJState.iY2 = SDL_GamepadHasAxis(m_hController, SDL_GAMEPAD_AXIS_RIGHTY) ? SDL_GetGamepadAxis(m_hController, SDL_GAMEPAD_AXIS_RIGHTY) : 0;
+		m_stJState.iTrigger = SDL_GamepadHasAxis(m_hController, SDL_GAMEPAD_AXIS_LEFT_TRIGGER) ? SDL_GetGamepadAxis(m_hController, SDL_GAMEPAD_AXIS_LEFT_TRIGGER) : 0;
+		m_stJState.iTrigger2 = SDL_GamepadHasAxis(m_hController, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER) ? SDL_GetGamepadAxis(m_hController, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER) : 0;
 
 		m_stJState.iButton = 0;
 		m_stJState.iDpad = 0;
-		if (SDL_GameControllerGetButton(m_hController, SDL_CONTROLLER_BUTTON_A)) m_stJState.iButton |= 0x001;
-		if (SDL_GameControllerGetButton(m_hController, SDL_CONTROLLER_BUTTON_B)) m_stJState.iButton |= 0x002;
-		if (SDL_GameControllerGetButton(m_hController, SDL_CONTROLLER_BUTTON_X)) m_stJState.iButton |= 0x004;
-		if (SDL_GameControllerGetButton(m_hController, SDL_CONTROLLER_BUTTON_Y)) m_stJState.iButton |= 0x008;
-		if (SDL_GameControllerGetButton(m_hController, SDL_CONTROLLER_BUTTON_BACK)) m_stJState.iBack |= 1;
-		if (SDL_GameControllerGetButton(m_hController, SDL_CONTROLLER_BUTTON_LEFTSHOULDER)) m_stJState.iButton |= 0x010;
-		if (SDL_GameControllerGetButton(m_hController, SDL_CONTROLLER_BUTTON_RIGHTSHOULDER)) m_stJState.iButton |= 0x020;
-		if (SDL_GameControllerGetButton(m_hController, SDL_CONTROLLER_BUTTON_DPAD_UP)) m_stJState.iDpad |= 0x001;
-		if (SDL_GameControllerGetButton(m_hController, SDL_CONTROLLER_BUTTON_DPAD_DOWN)) m_stJState.iDpad |= 0x002;
-		if (SDL_GameControllerGetButton(m_hController, SDL_CONTROLLER_BUTTON_DPAD_LEFT)) m_stJState.iDpad |= 0x004;
-		if (SDL_GameControllerGetButton(m_hController, SDL_CONTROLLER_BUTTON_DPAD_RIGHT)) m_stJState.iDpad |= 0x008;
+		if (SDL_GetGamepadButton(m_hController, SDL_GAMEPAD_BUTTON_SOUTH)) m_stJState.iButton |= 0x001;
+		if (SDL_GetGamepadButton(m_hController, SDL_GAMEPAD_BUTTON_EAST)) m_stJState.iButton |= 0x002;
+		if (SDL_GetGamepadButton(m_hController, SDL_GAMEPAD_BUTTON_WEST)) m_stJState.iButton |= 0x004;
+		if (SDL_GetGamepadButton(m_hController, SDL_GAMEPAD_BUTTON_NORTH)) m_stJState.iButton |= 0x008;
+		if (SDL_GetGamepadButton(m_hController, SDL_GAMEPAD_BUTTON_BACK)) m_stJState.iBack |= 1;
+		if (SDL_GetGamepadButton(m_hController, SDL_GAMEPAD_BUTTON_LEFT_SHOULDER)) m_stJState.iButton |= 0x010;
+		if (SDL_GetGamepadButton(m_hController, SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER)) m_stJState.iButton |= 0x020;
+		if (SDL_GetGamepadButton(m_hController, SDL_GAMEPAD_BUTTON_DPAD_UP)) m_stJState.iDpad |= 0x001;
+		if (SDL_GetGamepadButton(m_hController, SDL_GAMEPAD_BUTTON_DPAD_DOWN)) m_stJState.iDpad |= 0x002;
+		if (SDL_GetGamepadButton(m_hController, SDL_GAMEPAD_BUTTON_DPAD_LEFT)) m_stJState.iDpad |= 0x004;
+		if (SDL_GetGamepadButton(m_hController, SDL_GAMEPAD_BUTTON_DPAD_RIGHT)) m_stJState.iDpad |= 0x008;
 	}
 
 	UpdateKeys();
@@ -336,12 +332,12 @@ void C_Control::SDLLateKeyEvent(SDL_Event *pKeyEvent)
 	if(pKeyEvent == NULL)
 		return;
 
-	if(pKeyEvent->type == SDL_KEYUP || pKeyEvent->type == SDL_KEYDOWN)
+	if(pKeyEvent->type == SDL_EVENT_KEY_UP || pKeyEvent->type == SDL_EVENT_KEY_DOWN)
 	{
 		int key = -1;
-		SDL_Keysym keysym = pKeyEvent->key.keysym;
+		SDL_Keycode keysym = pKeyEvent->key.key;
 
-		switch(keysym.sym)
+		switch(keysym)
 		{
 			case SDLK_PAGEUP:      key = DIK_PRIOR;    break;
 			case SDLK_PAGEDOWN:    key = DIK_NEXT;   break;
@@ -408,38 +404,38 @@ void C_Control::SDLLateKeyEvent(SDL_Event *pKeyEvent)
 			case SDLK_8:           key = DIK_8; break;
 			case SDLK_9:           key = DIK_9; break;
 
-			case SDLK_a:           key = DIK_A; break;
-			case SDLK_b:           key = DIK_B; break;
-			case SDLK_c:           key = DIK_C; break;
-			case SDLK_d:           key = DIK_D; break;
-			case SDLK_e:           key = DIK_E; break;
-			case SDLK_f:           key = DIK_F; break;
-			case SDLK_g:           key = DIK_G; break;
-			case SDLK_h:           key = DIK_H; break;
-			case SDLK_i:           key = DIK_I; break;
-			case SDLK_j:           key = DIK_J; break;
-			case SDLK_k:           key = DIK_K; break;
-			case SDLK_l:           key = DIK_L; break;
-			case SDLK_m:           key = DIK_M; break;
-			case SDLK_n:           key = DIK_N; break;
-			case SDLK_o:           key = DIK_O; break;
-			case SDLK_p:           key = DIK_P; break;
-			case SDLK_q:           key = DIK_Q; break;
-			case SDLK_r:           key = DIK_R; break;
-			case SDLK_s:           key = DIK_S; break;
-			case SDLK_t:           key = DIK_T; break;
-			case SDLK_u:           key = DIK_U; break;
-			case SDLK_v:           key = DIK_V; break;
-			case SDLK_w:           key = DIK_W; break;
-			case SDLK_x:           key = DIK_X; break;
-			case SDLK_y:           key = DIK_Y; break;
-			case SDLK_z:           key = DIK_Z; break;
+			case SDLK_A:           key = DIK_A; break;
+			case SDLK_B:           key = DIK_B; break;
+			case SDLK_C:           key = DIK_C; break;
+			case SDLK_D:           key = DIK_D; break;
+			case SDLK_E:           key = DIK_E; break;
+			case SDLK_F:           key = DIK_F; break;
+			case SDLK_G:           key = DIK_G; break;
+			case SDLK_H:           key = DIK_H; break;
+			case SDLK_I:           key = DIK_I; break;
+			case SDLK_J:           key = DIK_J; break;
+			case SDLK_K:           key = DIK_K; break;
+			case SDLK_L:           key = DIK_L; break;
+			case SDLK_M:           key = DIK_M; break;
+			case SDLK_N:           key = DIK_N; break;
+			case SDLK_O:           key = DIK_O; break;
+			case SDLK_P:           key = DIK_P; break;
+			case SDLK_Q:           key = DIK_Q; break;
+			case SDLK_R:           key = DIK_R; break;
+			case SDLK_S:           key = DIK_S; break;
+			case SDLK_T:           key = DIK_T; break;
+			case SDLK_U:           key = DIK_U; break;
+			case SDLK_V:           key = DIK_V; break;
+			case SDLK_W:           key = DIK_W; break;
+			case SDLK_X:           key = DIK_X; break;
+			case SDLK_Y:           key = DIK_Y; break;
+			case SDLK_Z:           key = DIK_Z; break;
 			case SDLK_COMMA:       key = DIK_COMMA;  break;
 			case SDLK_PERIOD:      key = DIK_PERIOD; break;
 		}
 
 		if(key >= 0)
-			m_acKBuf[key] = (pKeyEvent->type == SDL_KEYDOWN) ? (char)0x80 : 0;
+			m_acKBuf[key] = (pKeyEvent->type == SDL_EVENT_KEY_DOWN) ? (char)0x80 : 0;
 	}
 }
 
@@ -452,17 +448,20 @@ void C_Control::SDLLateMouseEvent(SDL_Event *pMouseEvent)
 		return;
 
 	int x, y;
-	SDL_GetMouseState(&x, &y);
+	float fx, fy;
+	SDL_GetMouseState(&fx, &fy);
+	x = (int)fx;
+	y = (int)fy;
 
-	if(pMouseEvent->type == SDL_MOUSEMOTION || pMouseEvent->type == SDL_MOUSEBUTTONDOWN
-		|| pMouseEvent->type == SDL_MOUSEBUTTONUP || pMouseEvent->type == SDL_MOUSEWHEEL)
+	if(pMouseEvent->type == SDL_EVENT_MOUSE_MOTION || pMouseEvent->type == SDL_EVENT_MOUSE_BUTTON_DOWN
+		|| pMouseEvent->type == SDL_EVENT_MOUSE_BUTTON_UP || pMouseEvent->type == SDL_EVENT_MOUSE_WHEEL)
 	{
 		static int aiButtonLookup[4] = {0,0,2,1};
 
-		if((pMouseEvent->type == SDL_MOUSEBUTTONDOWN || pMouseEvent->type == SDL_MOUSEBUTTONUP)
+		if((pMouseEvent->type == SDL_EVENT_MOUSE_BUTTON_DOWN || pMouseEvent->type == SDL_EVENT_MOUSE_BUTTON_UP)
 		 && pMouseEvent->button.button >= 1 && pMouseEvent->button.button <= 3)
 		{
-			char cButton = pMouseEvent->type == SDL_MOUSEBUTTONDOWN ? 1 : 0;
+			char cButton = pMouseEvent->type == SDL_EVENT_MOUSE_BUTTON_DOWN ? 1 : 0;
 			m_iMButtonStateBuf[aiButtonLookup[pMouseEvent->button.button]] = cButton;
 		}
 
@@ -477,12 +476,12 @@ void C_Control::SDLLateMouseEvent(SDL_Event *pMouseEvent)
 		S_MouseEvent stEvent;
 		stEvent.iX = x;
 		stEvent.iY = y;
-		if(pMouseEvent->type == SDL_MOUSEMOTION)
+		if(pMouseEvent->type == SDL_EVENT_MOUSE_MOTION)
 		{
 			stEvent.iEvent = EVT_MOUSE_MOVE;
 			m_pMouseEvents->push_back(stEvent);
 		}
-		else if(pMouseEvent->type == SDL_MOUSEBUTTONDOWN)
+		else if(pMouseEvent->type == SDL_EVENT_MOUSE_BUTTON_DOWN)
 		{
 			switch(pMouseEvent->button.button) {
 				case SDL_BUTTON_LEFT: stEvent.iEvent = EVT_MOUSE_LEFT_DOWN;  m_pMouseEvents->push_back(stEvent); break;
@@ -492,7 +491,7 @@ void C_Control::SDLLateMouseEvent(SDL_Event *pMouseEvent)
 				// case Button5: stEvent.iEvent = EVT_MOUSE_WHEEL_DOWN; stEvent.iExtraVal = 1;  m_pMouseEvents->push_back(stEvent); break;
 			}
 		}
-		else if(pMouseEvent->type == SDL_MOUSEBUTTONUP)
+		else if(pMouseEvent->type == SDL_EVENT_MOUSE_BUTTON_UP)
 		{
 			switch(pMouseEvent->button.button) {
 				case SDL_BUTTON_LEFT: stEvent.iEvent = EVT_MOUSE_LEFT_UP;  m_pMouseEvents->push_back(stEvent); break;
@@ -502,7 +501,7 @@ void C_Control::SDLLateMouseEvent(SDL_Event *pMouseEvent)
 				// case Button5: stEvent.iEvent = EVT_MOUSE_WHEEL_DOWN; stEvent.iExtraVal = 1;  m_pMouseEvents->push_back(stEvent); break;
 			}
 		}
-		else if(pMouseEvent->type == SDL_MOUSEWHEEL)
+		else if(pMouseEvent->type == SDL_EVENT_MOUSE_WHEEL)
 		{
 			if(pMouseEvent->wheel.y > 0) // scroll up
 			{

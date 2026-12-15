@@ -12,6 +12,9 @@ More levels
 
 Improvements
  * Improvements to tileset
+ * Switch the player anims to an animal known as Rockford
+   * Add new idle animation where he is intolerant and stamping with his foot
+     as well as blinking with his Eyes. Use AI for this?
  * Sound for amoeba enemy moving
 
  * Make zoom possible (75%, 100%, 150%, 200%)?
@@ -28,7 +31,7 @@ Some decisions:
 
  * STL is used as much as possible.
  * As little external dependencies as possible is a good thing.
-   Currently the game uses SDL2, STL
+   Currently the game uses SDL3, STL
  * The project shall compile without setting up anything.
  * Indentation is 1 tab. Tabs are ONLY used before any text of a line,
    spaces are used in other places.
@@ -96,5 +99,8 @@ Change log:
  * merge pull requests for Makefile
  * add create tar.gz without lib and exe release file
  * version 1.01
+ 20261215
+ * use SDL3 instead of SDL2
+ * version 2.00
 
 --------------------------------------------------------------------------------------

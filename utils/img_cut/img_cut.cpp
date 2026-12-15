@@ -12,8 +12,7 @@
 #include "targa.h"
 
 #ifdef WIN32
-#pragma comment(lib, "SDL2.lib")
-#pragma comment(lib, "SDL2main.lib")
+#pragma comment(lib, "SDL3.lib")
 #endif
 
 //from settings file

@@ -16,7 +16,7 @@
 #define DEFAULT_WINDOW_W 1024
 #define DEFAULT_WINDOW_H 768
 
-#define PROGRAM_TITLE ("Boulder MapEditor v1.00")
+#define PROGRAM_TITLE ("Boulder MapEditor v2.00")
 
 //checks if a position is within a rectangle (_x1, _y1 noninclusive)
 #define CHKRECT(_x, _y, _x1, _y1, _valx, _valy) ((_valx >= _x) && (_valx < _x1) && (_valy >= _y) && (_valy < _y1))
@@ -841,21 +841,21 @@ bool HandleEvents() //returns true on exit
 	{
 		switch (e.type)
 		{
-		case SDL_KEYUP:
-		case SDL_KEYDOWN:
-		case SDL_MOUSEMOTION:
-		case SDL_MOUSEBUTTONDOWN:
-		case SDL_MOUSEBUTTONUP:
+		case SDL_EVENT_KEY_UP:
+		case SDL_EVENT_KEY_DOWN:
+		case SDL_EVENT_MOUSE_MOTION:
+		case SDL_EVENT_MOUSE_BUTTON_DOWN:
+		case SDL_EVENT_MOUSE_BUTTON_UP:
 			if (g_pControl) g_pControl->PollInput(&e);
 			break;
 
-		case SDL_WINDOWEVENT:
-			if (e.window.event == SDL_WINDOWEVENT_RESIZED)
-				g_pEditor->SetSize(e.window.data1, e.window.data2);
-			if (e.window.event == SDL_WINDOWEVENT_EXPOSED)
-				g_pEditor->RedrawScreen();
+		case SDL_EVENT_WINDOW_RESIZED:
+			g_pEditor->SetSize(e.window.data1, e.window.data2);
 			break;
-		case SDL_QUIT:
+		case SDL_EVENT_WINDOW_EXPOSED:
+			g_pEditor->RedrawScreen();
+			break;
+		case SDL_EVENT_QUIT:
 			return true;
 		}
 	}

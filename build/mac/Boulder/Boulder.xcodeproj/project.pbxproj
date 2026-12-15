@@ -3,11 +3,12 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		38321FF32BA6146E0047C437 /* level23.map in CopyFiles */ = {isa = PBXBuildFile; fileRef = 38321FF22BA614420047C437 /* level23.map */; };
+		384E561330CFF3D9001D69C7 /* SDL3.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384E561230CFF3D9001D69C7 /* SDL3.xcframework */; };
 		387889E62B83A13F0017E291 /* game_world.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 387889E02B83A13F0017E291 /* game_world.cpp */; };
 		387889E72B83A13F0017E291 /* hiscorelist.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 387889E22B83A13F0017E291 /* hiscorelist.cpp */; };
 		387889E82B83A13F0017E291 /* game_object.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 387889E32B83A13F0017E291 /* game_object.cpp */; };
@@ -81,7 +82,6 @@
 		38C87AA22BB89B2100C565FA /* title.ogg in Resources */ = {isa = PBXBuildFile; fileRef = 38C87AA02BB89B2100C565FA /* title.ogg */; };
 		38C87AA32BB89B3D00C565FA /* credits.tga in CopyFiles */ = {isa = PBXBuildFile; fileRef = 38C87A9F2BB89B2100C565FA /* credits.tga */; };
 		38C87AA42BB89B3D00C565FA /* title.ogg in CopyFiles */ = {isa = PBXBuildFile; fileRef = 38C87AA02BB89B2100C565FA /* title.ogg */; };
-		38FC5BBE29D828CC00F614B6 /* libSDL2.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 38FC5BBD29D828C100F614B6 /* libSDL2.a */; };
 		38FC5BDC29D82DC100F614B6 /* GameController.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 38FC5BDB29D82DC100F614B6 /* GameController.framework */; };
 		38FC5BDE29D82DCF00F614B6 /* CoreHaptics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 38FC5BDD29D82DCF00F614B6 /* CoreHaptics.framework */; };
 		38FC5BE029D82DDA00F614B6 /* CoreBluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 38FC5BDF29D82DDA00F614B6 /* CoreBluetooth.framework */; };
@@ -203,6 +203,7 @@
 
 /* Begin PBXFileReference section */
 		38321FF22BA614420047C437 /* level23.map */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = "sourcecode.module-map"; path = level23.map; sourceTree = "<group>"; };
+		384E561230CFF3D9001D69C7 /* SDL3.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = SDL3.xcframework; path = ../../../lib/mac/SDL3.xcframework; sourceTree = "<group>"; };
 		387889812B83A0590017E291 /* tileset.tga */ = {isa = PBXFileReference; lastKnownFileType = file; path = tileset.tga; sourceTree = "<group>"; };
 		387889822B83A0590017E291 /* level01.map */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = "sourcecode.module-map"; path = level01.map; sourceTree = "<group>"; };
 		387889842B83A0590017E291 /* explosion.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = explosion.wav; sourceTree = "<group>"; };
@@ -280,7 +281,6 @@
 		38C87A9F2BB89B2100C565FA /* credits.tga */ = {isa = PBXFileReference; lastKnownFileType = file; path = credits.tga; sourceTree = "<group>"; };
 		38C87AA02BB89B2100C565FA /* title.ogg */ = {isa = PBXFileReference; lastKnownFileType = file; path = title.ogg; sourceTree = "<group>"; };
 		38DA2F382CC2EDA100EAAFB8 /* level24.map */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = "sourcecode.module-map"; path = level24.map; sourceTree = "<group>"; };
-		38FC5BBD29D828C100F614B6 /* libSDL2.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libSDL2.a; path = ../../../lib/mac/libSDL2.a; sourceTree = "<group>"; };
 		38FC5BDB29D82DC100F614B6 /* GameController.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GameController.framework; path = System/Library/Frameworks/GameController.framework; sourceTree = SDKROOT; };
 		38FC5BDD29D82DCF00F614B6 /* CoreHaptics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreHaptics.framework; path = System/Library/Frameworks/CoreHaptics.framework; sourceTree = SDKROOT; };
 		38FC5BDF29D82DDA00F614B6 /* CoreBluetooth.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreBluetooth.framework; path = System/Library/Frameworks/CoreBluetooth.framework; sourceTree = SDKROOT; };
@@ -349,6 +349,7 @@
 				38FC5BEA29D82E1800F614B6 /* Carbon.framework in Frameworks */,
 				38FC5BF629D82E5F00F614B6 /* QuartzCore.framework in Frameworks */,
 				EA84938E14E189D5001A6D49 /* IOKit.framework in Frameworks */,
+				384E561330CFF3D9001D69C7 /* SDL3.xcframework in Frameworks */,
 				EA1CC0571499301000B64424 /* Cocoa.framework in Frameworks */,
 				38FC5BE629D82E0000F614B6 /* AVFoundation.framework in Frameworks */,
 				38FC5BDE29D82DCF00F614B6 /* CoreHaptics.framework in Frameworks */,
@@ -358,7 +359,6 @@
 				38FC5BDC29D82DC100F614B6 /* GameController.framework in Frameworks */,
 				38FC5BE029D82DDA00F614B6 /* CoreBluetooth.framework in Frameworks */,
 				38FC5BE829D82E0E00F614B6 /* AudioToolbox.framework in Frameworks */,
-				38FC5BBE29D828CC00F614B6 /* libSDL2.a in Frameworks */,
 				38FC5BE429D82DF200F614B6 /* CoreMotion.framework in Frameworks */,
 				38FC5BF429D82E5500F614B6 /* Metal.framework in Frameworks */,
 				38FC5BF229D82E4900F614B6 /* ForceFeedback.framework in Frameworks */,
@@ -392,6 +392,7 @@
 		EA1CC0551499301000B64424 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				384E561230CFF3D9001D69C7 /* SDL3.xcframework */,
 				38FC5BF529D82E5F00F614B6 /* QuartzCore.framework */,
 				38FC5BF329D82E5500F614B6 /* Metal.framework */,
 				38FC5BF129D82E4900F614B6 /* ForceFeedback.framework */,
@@ -406,7 +407,6 @@
 				38FC5BDF29D82DDA00F614B6 /* CoreBluetooth.framework */,
 				38FC5BDD29D82DCF00F614B6 /* CoreHaptics.framework */,
 				38FC5BDB29D82DC100F614B6 /* GameController.framework */,
-				38FC5BBD29D828C100F614B6 /* libSDL2.a */,
 				EA84938B14E18999001A6D49 /* IOKit.framework */,
 				EA1CC0561499301000B64424 /* Cocoa.framework */,
 				EA1CC0581499301000B64424 /* Other Frameworks */,
@@ -616,7 +616,8 @@
 		EA1CC0491499301000B64424 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 0420;
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1540;
 			};
 			buildConfigurationList = EA1CC04C1499301000B64424 /* Build configuration list for PBXProject "Boulder" */;
 			compatibilityVersion = "Xcode 3.2";
@@ -689,10 +690,33 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ARCHS = "$(ARCHS_STANDARD)";
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
@@ -703,13 +727,16 @@
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_MISSING_PROTOTYPES = NO;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_FILE = "";
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../../../";
 				LIBRARY_SEARCH_PATHS = "";
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
-				STRIP_INSTALLED_PRODUCT = YES;
 			};
 			name = Debug;
 		};
@@ -718,32 +745,59 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ARCHS = "$(ARCHS_STANDARD)";
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = YES;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_MISSING_PROTOTYPES = NO;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_FILE = "";
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../../../";
 				LIBRARY_SEARCH_PATHS = "";
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				SDKROOT = macosx;
-				STRIP_INSTALLED_PRODUCT = YES;
 			};
 			name = Release;
 		};
 		EA1CC0711499301100B64424 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				DEAD_CODE_STRIPPING = YES;
 				GCC_PRECOMPILE_PREFIX_HEADER = NO;
 				GCC_PREFIX_HEADER = "";
 				HEADER_SEARCH_PATHS = (
 					"\"$(SRCROOT)/../../../ext_include/mac\"",
-					"\"$(SRCROOT)/../../../ext_include/sdl\"",
+					"\"$(SRCROOT)/../../../ext_include\"",
 					"\"$(SRCROOT)/../../../ext_include/pa\"",
 				);
 				INFOPLIST_FILE = "Boulder/Boulder-Info.plist";
@@ -754,7 +808,6 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = Boulder;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRIP_INSTALLED_PRODUCT = YES;
 				WRAPPER_EXTENSION = app;
 			};
 			name = Debug;
@@ -762,12 +815,14 @@
 		EA1CC0721499301100B64424 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				DEAD_CODE_STRIPPING = YES;
 				GCC_PRECOMPILE_PREFIX_HEADER = NO;
 				GCC_PREFIX_HEADER = "";
 				HEADER_SEARCH_PATHS = (
 					"\"$(SRCROOT)/../../../ext_include/mac\"",
-					"\"$(SRCROOT)/../../../ext_include/sdl\"",
+					"\"$(SRCROOT)/../../../ext_include\"",
 					"\"$(SRCROOT)/../../../ext_include/pa\"",
 				);
 				INFOPLIST_FILE = "Boulder/Boulder-Info.plist";
@@ -778,7 +833,6 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = Boulder;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRIP_INSTALLED_PRODUCT = YES;
 				WRAPPER_EXTENSION = app;
 			};
 			name = Release;

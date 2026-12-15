@@ -1,12 +1,13 @@
 #pragma once
 
-#include <SDL.h>
+#define SDL_MAIN_USE_CALLBACKS 0
+#include <SDL3/SDL.h>
 #include <vector>
 
 #include "image.h"
 
 #ifdef WIN32
-#pragma comment(lib, "SDL2.lib")
+#pragma comment(lib, "SDL3.lib")
 #endif
 
 #define TX_MAXNAMESIZE 512
@@ -41,7 +42,7 @@ public:
 
 	//textures and draw
 	SDL_Texture* GetTexture(char* szFilename, char* szResname = NULL); //texture will be loaded if not already loaded, inc refcount
-	void ReloadTextures(); //reloads all textures from disk without changing the refcount (do this when the textures are lost because of graphmode switching)
+	void ReloadTextures(); //reloads all textures from disk without changing the refcount (do this when the textures are lost)
 
 	static SDL_Texture* LoadTextureAbs(C_Image* pSrcImg);
 	static void FreeTextureAbs(SDL_Texture* hTexture);
@@ -63,13 +64,13 @@ public:
 
 	//save screenshot (to be done after flip)
 	C_Image* GetRenderedAsImage(S_Rect* pRect = NULL, S_Color* pTranspCol = NULL);
-	bool SaveRenderedToTGA(char* szFilename, S_Rect* pRect = NULL, S_Color* pTranspCol = NULL);
+	bool SaveRenderedToTGA(const char* szFilename, S_Rect* pRect = NULL, S_Color* pTranspCol = NULL);
 private:
 	//os
 	SDL_Window* m_pWindow;
 	static SDL_Renderer* m_pRenderer;
 
-	static int resizingEventWatcher(void* data, SDL_Event* event);
+	static bool resizingEventWatcher(void* data, SDL_Event* event);
 	static RESIZECALLBACKTYPE s_pResizeCallback;
 
 	static C_GraphWrapper* s_pTheGraph;

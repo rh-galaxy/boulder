@@ -1,3 +1,4 @@
+[THIS FILE NEED UPDATING TO SDL3]
 
 Setup for building and running the game on Raspberry Pi (64bit)
 

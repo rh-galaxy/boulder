@@ -20,7 +20,7 @@
 #define DEFAULT_WINDOW_W 1024
 #define DEFAULT_WINDOW_H 768
 
-#define PROGRAM_TITLE ("Boulder v1.02")
+#define PROGRAM_TITLE ("Boulder v2.00")
 
 #ifdef WIN32
 #define ERROR_MSG(szMsg) \
@@ -516,6 +516,7 @@ void C_Game::PrintStatus(int x, int y)
 	m_pFont->Print(x + 500, y + 12, "'R' to Restart, 'K' to Kill player\nSHIFT+move to snap/lay mine", m_iScore);
 }
 
+int readpixels = 0;
 void C_Game::DrawScreen()
 {
 	int iW, iH;
@@ -610,20 +611,19 @@ bool C_Game::HandleEvents() //returns true on exit
 	{
 		switch (e.type)
 		{
-		case SDL_KEYUP:
-		case SDL_KEYDOWN:
-		case SDL_MOUSEMOTION:
-		case SDL_MOUSEBUTTONDOWN:
-		case SDL_MOUSEBUTTONUP:
-		case SDL_MOUSEWHEEL:
+		case SDL_EVENT_KEY_UP:
+		case SDL_EVENT_KEY_DOWN:
+		case SDL_EVENT_MOUSE_MOTION:
+		case SDL_EVENT_MOUSE_BUTTON_DOWN:
+		case SDL_EVENT_MOUSE_BUTTON_UP:
+		case SDL_EVENT_MOUSE_WHEEL:
 			if (m_pControl) m_pControl->PollInput(&e);
 			break;
 
-		case SDL_WINDOWEVENT:
-			if (e.window.event == SDL_WINDOWEVENT_RESIZED)
-				SetSize(e.window.data1, e.window.data2);
+		case SDL_EVENT_WINDOW_RESIZED:
+			SetSize(e.window.data1, e.window.data2);
 			break;
-		case SDL_QUIT:
+		case SDL_EVENT_QUIT:
 			return true;
 		}
 	}

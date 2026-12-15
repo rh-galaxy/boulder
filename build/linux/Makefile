@@ -21,22 +21,22 @@ COMPILERFLAGS = -Wall
 ifeq ($(TARGET_OS),Linux)
  LDFLAGS_PLAIN = -lpthread
  ifeq ($(TARGET_ARCH),x86_64)
-  LD_LIBSDL = ../../lib/linux_x64/libSDL2.so
+  LD_LIBSDL = ../../lib/linux_x64/libSDL3.so.0
   EXE_PATH = ../../exe/linux_x64/
-  LDFLAGS_GFX += -L../../lib/linux_x64 -lSDL2 '-Wl,-R,$$ORIGIN/.'
+  LDFLAGS_GFX += -L../../lib/linux_x64 -lSDL3 '-Wl,-R,$$ORIGIN/.'
  else ifeq ($(TARGET_ARCH),i686)
-  LD_LIBSDL = ../../lib/linux_x86/libSDL2.so
+  LD_LIBSDL = ../../lib/linux_x86/libSDL3.so.0
   EXE_PATH = ../../exe/linux_x86/
-  LDFLAGS_GFX += -L../../lib/linux_x86 -lSDL2 '-Wl,-R,$$ORIGIN/.'
+  LDFLAGS_GFX += -L../../lib/linux_x86 -lSDL3 '-Wl,-R,$$ORIGIN/.'
  else
   LD_LIBSDL = ./boulder
   EXE_PATH = ../../exe/linux/
-  LDFLAGS_GFX += -lSDL2
+  LDFLAGS_GFX += -lSDL3
  endif
  LDFLAGS_GFX_GL = -lGL -L/usr/X11R6/lib -lX11
- LOCAL_CFLAGS = $(CFLAGS) $(COMPILERFLAGS) -I../../src/common -I../../src/boulder -I../../src/graph -I../../ext_include/pa -I../../ext_include/sdl
+ LOCAL_CFLAGS = $(CFLAGS) $(COMPILERFLAGS) -I../../src/common -I../../src/boulder -I../../src/graph -I../../ext_include/pa -I../../ext_include
  LOCAL_CPPFLAGS = $(CPPFLAGS)
- LOCAL_CXXFLAGS = $(CXXFLAGS) $(COMPILERFLAGS) -I../../src/common -I../../src/boulder -I../../src/graph -I../../ext_include/pa -I../../ext_include/sdl
+ LOCAL_CXXFLAGS = $(CXXFLAGS) $(COMPILERFLAGS) -I../../src/common -I../../src/boulder -I../../src/graph -I../../ext_include/pa -I../../ext_include
 endif
 
 #########

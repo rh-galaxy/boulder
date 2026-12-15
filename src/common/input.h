@@ -9,7 +9,7 @@
 
 #include <deque>
 
-#include <SDL.h>
+#include <SDL3/SDL.h>
 
 
 class C_Control {
@@ -52,7 +52,7 @@ private:
 	static C_Control    *s_pTheControl;
 
 	//gamepad
-	SDL_GameController  *m_hController;
+	SDL_Gamepad         *m_hController;
 	S_GamepadState       m_stJState;
 	
 	//mouse

@@ -16,7 +16,7 @@ REM path setup
 
 REM normally the 2 lines below is the only things that need editing
 SET sevenzip="c:\Program Files\7-Zip\7z.exe"
-SET ver=1.02
+SET ver=2.00
 
 SET dest_path=..\..\release_packages
 SET path_source=%dest_path%\boulder_%ver%_src
@@ -29,6 +29,7 @@ pushd "%~dp0"
 
 md "%dest_path%"
 md "%path_source%"
+md "%path_source_plain%"
 md "%path_windows_bin%"
 md "%path_linux_bin%"
 REM md "%path_mac_bin%"
@@ -59,22 +60,21 @@ REM /ext_include
 md "%path_source%\ext_include"
 md "%path_source%\ext_include\pa"
 md "%path_source%\ext_include\mac"
-md "%path_source%\ext_include\sdl"
+md "%path_source%\ext_include\SDL3"
 xcopy ..\..\ext_include\pa\*.h   "%path_source%\ext_include\pa\"
 xcopy ..\..\ext_include\pa\*.c   "%path_source%\ext_include\pa\"
 xcopy ..\..\ext_include\mac\*.h     "%path_source%\ext_include\mac\"
 xcopy ..\..\ext_include\mac\*.cpp   "%path_source%\ext_include\mac\"
 xcopy ..\..\ext_include\mac\*.m     "%path_source%\ext_include\mac\"
-xcopy ..\..\ext_include\sdl\*.*     "%path_source%\ext_include\sdl\"
+xcopy ..\..\ext_include\SDL3\*.*     "%path_source%\ext_include\SDL3\"
 REM /lib
 md "%path_source%\lib"
 md "%path_source%\lib\linux_x64"
 md "%path_source%\lib\mac"
 md "%path_source%\lib\win_x64"
 md "%path_source%\lib\win_x86"
-xcopy ..\..\lib\linux_x64\*.so "%path_source%\lib\linux_x64\"
-xcopy ..\..\lib\mac\*.a "%path_source%\lib\mac\"
-xcopy ..\..\lib\mac\*.dylib "%path_source%\lib\mac\"
+xcopy ..\..\lib\linux_x64\* "%path_source%\lib\linux_x64\"
+xcopy ..\..\lib\mac\* "%path_source%\lib\mac\" /s /e
 xcopy ..\..\lib\win_x64\*.lib "%path_source%\lib\win_x64\"
 xcopy ..\..\lib\win_x64\*.dll "%path_source%\lib\win_x64\"
 xcopy ..\..\lib\win_x86\*.lib "%path_source%\lib\win_x86\"
@@ -177,13 +177,13 @@ REM /ext_include
 md "%path_source_plain%\ext_include"
 md "%path_source_plain%\ext_include\pa"
 md "%path_source_plain%\ext_include\mac"
-md "%path_source_plain%\ext_include\sdl"
+md "%path_source_plain%\ext_include\SDL3"
 xcopy ..\..\ext_include\pa\*.h   "%path_source_plain%\ext_include\pa\"
 xcopy ..\..\ext_include\pa\*.c   "%path_source_plain%\ext_include\pa\"
 xcopy ..\..\ext_include\mac\*.h     "%path_source_plain%\ext_include\mac\"
 xcopy ..\..\ext_include\mac\*.cpp   "%path_source_plain%\ext_include\mac\"
 xcopy ..\..\ext_include\mac\*.m     "%path_source_plain%\ext_include\mac\"
-xcopy ..\..\ext_include\sdl\*.*     "%path_source_plain%\ext_include\sdl\"
+xcopy ..\..\ext_include\SDL3\*.*    "%path_source_plain%\ext_include\SDL3\"
 REM /lib
 REM removed
 REM /exe
@@ -279,11 +279,5 @@ xcopy ..\..\exe\*.txt "%path_windows_bin%\"
 
 %sevenzip% a -mx=9 -mtc=off "%dest_path%\boulder_%ver%_windows_bin.zip" "%path_windows_bin%"
 
-REM ---------------------------------------------------------------------------
-REM creates a windows installer with InnoSetup (cmdline)
-REM the iss file should be up to date by using InnoSetup (gui)
 
-REM %innosetup% "boulder.iss"
-
-REM ---------------------------------------------------------------------------
 popd

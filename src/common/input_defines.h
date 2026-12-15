@@ -6,7 +6,7 @@
 #include "common.h"
 #include <deque>
 
-#include <SDL.h>
+#include <SDL3/SDL.h>
 
 // linux, mac
 // DirectInput keyboard scan codes (from dinput.h)

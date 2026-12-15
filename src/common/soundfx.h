@@ -1,6 +1,6 @@
 // C_Sound
 
-//a public domain SDL2 class to output wave and .ogg sounds using part of the portaudio library
+//a public domain SDL3 class to output wave and .ogg sounds using part of the portaudio library
 // and http://www.nothings.org/stb_vorbis/.
 //supports windows linux and mac.
 //useful in a game for example, where you have control over what sound files you play.
@@ -23,7 +23,7 @@
 #include "stb_vorbis.c"
 
 #ifdef _SDL_SOUND_
-#include <SDL.h>
+#include <SDL3/SDL.h>
 #endif
 
 #define SAMPLE_RATE        44100
@@ -130,6 +130,8 @@ private:
 	float m_aBuf1[4096 * 2]; //temp buf used in callback for ogg (stereo data), read fifo
 	float m_aBuf2[4096 * 2]; //temp buf used in update for ogg (stereo data), write fifo
 
+	int16_t m_aTmpBuffer[8192];
+
 	//update thread
 	bool m_bThreadDone;
 	C_Mutex *m_pMutex;
@@ -137,9 +139,9 @@ private:
 	void Update(int i_iChannel = -1);
 	static THREAD_RET UpdateThread(void *pSound);
 
-	static void AudioCallback(void* userdata, Uint8* stream, int len);
+	static void AudioCallback(void* userdata, SDL_AudioStream* stream, int additional, int total);
 
-	SDL_AudioDeviceID m_audioDeviceID;
+	SDL_AudioStream *m_audioDeviceID;
 #endif
 };
 
