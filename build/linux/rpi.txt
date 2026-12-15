@@ -1,4 +1,3 @@
-[THIS FILE NEED UPDATING TO SDL3]
 
 Setup for building and running the game on Raspberry Pi (64bit)
 
@@ -9,26 +8,37 @@ https://www.raspberrypi.com/software/
 
 2. Install the required libs to build
 
-https://github.com/libsdl-org/SDL/releases/tag/release-2.30.9
-download source zip
-
 Open a terminal 
-> unzip SDL-release-2.30.9.zip
-> cd SDL-release-2.30.9
-> sudo -s
-> ./configure; make; make install
-> exit
+> sudo apt-get install cmake
+
+https://github.com/libsdl-org/SDL/releases/tag/release-3.4.22
+download source zip
+> unzip SDL-release-3.4.22.zip
+
+> cd SDL-release-3.4.22
+> cmake -S . -B build -DSDL_X11_XCURSOR=OFF -DSDL_X11_XINPUT=OFF -DSDL_X11_XFIXES=OFF -DSDL_X11_XRANDR=OFF -DSDL_X11_XSCRNSAVER=OFF -DSDL_X11_XTEST=OFF
+> cmake --build build
+> sudo cmake --install build --prefix /usr/local
+
+> sudo ldconfig
+> ldconfig -p
 
 3. Check out and build
 
-https://github.com/rh-galaxy/boulder/releases/tag/v1.01
+https://github.com/rh-galaxy/boulder/releases/tag/v2.00
 download source zip
 
 Open a terminal 
-> unzip boulder-1.01.zip
-> cd boulder-1.01/build/linux
+
+https://github.com/rh-galaxy/boulder/releases/tag/v2.00
+download source zip
+> unzip boulder-2.00.zip
+
+> cd boulder_2.00
+> cd ./build/linux
 > make all
 > make install
+
 > cd ../../exe/linux
 > ./boulder
 
