@@ -8,7 +8,7 @@ https://www.raspberrypi.com/software/
 
 2. Install the required libs to build
 
-Open a terminal 
+Open a terminal
 > sudo apt-get install cmake
 
 https://github.com/libsdl-org/SDL/releases/tag/release-3.4.22
@@ -25,10 +25,7 @@ download source zip
 
 3. Check out and build
 
-https://github.com/rh-galaxy/boulder/releases/tag/v2.00
-download source zip
-
-Open a terminal 
+Open a terminal
 
 https://github.com/rh-galaxy/boulder/releases/tag/v2.00
 download source zip
