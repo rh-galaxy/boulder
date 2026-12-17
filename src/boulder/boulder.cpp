@@ -687,7 +687,7 @@ bool C_Game::Update()
 			ReOpen();
 		}
 
-		//0 game running, 1 game over, 2 level finnished
+		//0 game running, 1 game over, 2 level finished
 		int iStatus = m_pMap->Update(t);
 		m_pMap->GetMapParameters(&m_iDiamonds, &m_iTime, &m_iScore);
 		if (iStatus > 0) {

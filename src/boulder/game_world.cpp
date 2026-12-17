@@ -194,7 +194,7 @@ C_Object* C_World::ReplaceObject(int x, int y, C_Object* pNewObject)
 int C_World::Update(double dTime)
 {
 	int i, j;
-	bool bAnimFinnished, bPlayerExist = false;
+	bool bAnimFinished, bPlayerExist = false;
 	C_Object* oObject = NULL;
 	C_Object::UpdateSoundTimeouts(dTime);
 
@@ -209,7 +209,7 @@ int C_World::Update(double dTime)
 	for (i = 0; i < m_iHeight; i++) {
 		for (j = 0; j < m_iWidth; j++) {
 			oObject = m_pGrid[i][j];
-			bAnimFinnished = oObject->UpdateAnimation(dTime);
+			bAnimFinished = oObject->UpdateAnimation(dTime);
 		}
 	}
 	//pass 2:
@@ -258,7 +258,7 @@ int C_World::Update(double dTime)
 			iResult = m_bFinished ? 2 : iResult;
 		}
 	}
-	return iResult; //0 game running, 1 game over, 2 level finnished
+	return iResult; //0 game running, 1 game over, 2 level finished
 }
 
 // checks if the values goes outside the limits, and take actions

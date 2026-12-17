@@ -323,7 +323,7 @@ bool C_Object::UpdateAnimation(double dTime)
 				m_bAnimFinished = false;
 			}
 		}
-		else { //random (animation can never be finnished)
+		else { //random (animation can never be finished)
 			if (m_dTimeIntoAnim >= pstAnim->iFrameTime || dTime == 0) {
 				m_dTimeIntoAnim = 0.00000001; //to be sure m_dTimeIntoAnim!=0.0 next time (even if the update time is wery small)
 				iCurFrameOrder = rand() % pstAnim->iNumFramesInSequence;
@@ -333,7 +333,7 @@ bool C_Object::UpdateAnimation(double dTime)
 		}
 	}
 
-	if (m_bAnimFinished) m_bMoving = false; //movement finnished
+	if (m_bAnimFinished) m_bMoving = false; //movement finished
 	//added this m_bAnimFinished variable to be able to do
 	//a multipass. first update animations on ALL objects
 	//then update the objects actions, that way objects in
@@ -488,7 +488,7 @@ void C_Object::UpdateSlime()
 
 	int iChance = rand() % 25;
 	if (iChance != 0) return;
-	//4% chance to spawn every time anim finnished (every 100 ms)
+	//4% chance to spawn every time anim finished (every 100 ms)
 
 	int i, x, y;
 	i = rand() % 4;
@@ -865,10 +865,10 @@ int C_Object::Update(double dTime)
 								}
 							}
 						}
-						else if (iDestObjNum == OBJ_EXIT_OPEN) { //player finnished game
+						else if (iDestObjNum == OBJ_EXIT_OPEN) { //player finished level
 							m_pParent->m_bFinished = true;
-							m_pParent->m_iScore += 500; //finnished bonus
-							//move into exit, player will be deleted when the anim is finnished
+							m_pParent->m_iScore += 500; //finished bonus
+							//move into exit, player will be deleted when the anim is finished
 							m_pParent->ActionMoveAndDestroyBoth(m_iWorldPosX, m_iWorldPosY, iX, iY, iAnimation, ANIM_CURRENTANIMNORESET, ANIM_EXPLOSION_SNAP);
 							/**/return 0;
 						}
@@ -893,10 +893,12 @@ int C_Object::Update(double dTime)
 			}
 		}
 		//always move viewpos
-		iX = (int)(((m_iWorldPosX + 0.5) * m_pParent->m_iTileSize + m_stAnimOffset.x) - (m_pParent->m_stViewRect.width / 2));
-		iY = (int)(((m_iWorldPosY + 0.5) * m_pParent->m_iTileSize + m_stAnimOffset.y) - (m_pParent->m_stViewRect.height / 2));
-		m_pParent->MoveAbsolute(iX, iY);
-		C_Object::s_stListenerPos.x = m_iWorldPosX; C_Object::s_stListenerPos.y = m_iWorldPosY;
+		if (m_pParent) {
+			iX = (int)(((m_iWorldPosX + 0.5) * m_pParent->m_iTileSize + m_stAnimOffset.x) - (m_pParent->m_stViewRect.width / 2));
+			iY = (int)(((m_iWorldPosY + 0.5) * m_pParent->m_iTileSize + m_stAnimOffset.y) - (m_pParent->m_stViewRect.height / 2));
+			m_pParent->MoveAbsolute(iX, iY);
+			C_Object::s_stListenerPos.x = m_iWorldPosX; C_Object::s_stListenerPos.y = m_iWorldPosY;
+		}
 	}
 	break;
 	}
