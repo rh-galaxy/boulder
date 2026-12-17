@@ -102,5 +102,8 @@ Change log:
  20261215
  * use SDL3 instead of SDL2
  * version 2.00
+ 20261217
+ * bugfix that affected falling objects on linux
+ * version 2.00
 
 --------------------------------------------------------------------------------------
