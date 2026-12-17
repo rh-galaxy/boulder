@@ -57,7 +57,7 @@ public:
 	S_TileInfo* m_pstTileInfo;
 
 	bool m_bAnimFinished; //true after current animation has played its last frame
-	bool m_bFalling;      //true while the object has started falling down and has not stoped yet
+	bool m_bFalling;      //true while the object has started falling down and has not stopped yet
 	bool m_bMoving;       //true while the object is playing an animation with animationoffset (ANIM_MOVE_xxxx and so on)
 
 	//animation state info

@@ -666,8 +666,8 @@ int C_Object::Update(double dTime)
 					{
 						PlaySoundVolPan(SOUND_HIT_STONE, m_iWorldPosX, m_iWorldPosY);
 					}
-					//stoped (hit something important?)
-					if (m_iObjNumber == OBJ_BOMB) { //explode bombs when stoped, no matter what they have hit (except OBJ_EMPTY)
+					//stopped (hit something important?)
+					if (m_iObjNumber == OBJ_BOMB) { //explode bombs when stopped, no matter what they have hit (except OBJ_EMPTY)
 						m_pParent->ActionExplode3x3(m_iWorldPosX, m_iWorldPosY);
 						return 0;
 					}
