@@ -102,6 +102,7 @@ C_Object::C_Object(C_TileHandler* pTileHandler, int iObjNumber, int iObjParam, i
 	m_dTimeIntoAnim = 0.0;
 	m_stAnimOffset.x = m_stAnimOffset.y = 0;
 
+	m_dMoveDelayTime = 0.0;
 	m_bToBeDeleted = false;
 	m_bMoving = m_bFalling = false;
 	m_pPrevObj = NULL;
@@ -643,11 +644,11 @@ int C_Object::Update(double dTime)
 		}
 		else SetAnim(m_iDefaultAnim); //back to default anim (0)
 	}
-
+	
 	//update objects by group/properties
 	if (!m_bMoving && (m_iObjProperties & TYPE_FALLING) != 0) { //falling objects, no move in progress
 		C_Object* pObject = m_pParent->GetObject(m_iWorldPosX, m_iWorldPosY + 1);
-		if (pObject->m_pPrevObj == NULL || (pObject->m_iObjProperties & TYPE_ENEMY) != 0 || (pObject->m_iObjNumber == OBJ_PLAYER)) { //can only move to object which are finnished with 2ndary animations
+		if (pObject->m_pPrevObj == NULL || (pObject->m_iObjProperties & TYPE_ENEMY) != 0 || (pObject->m_iObjNumber == OBJ_PLAYER)) { //can only move to object which are finished with 2ndary animations
 
 			//fix so objects never stop in the middle of a fall, but fall start is delayed at least one frame time since the last object moved out
 			if (pObject->m_dMoveDelayTime <= 0 || m_bFalling) {

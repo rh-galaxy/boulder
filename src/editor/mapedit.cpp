@@ -153,7 +153,6 @@ C_Editor::C_Editor()
 	m_iObjParam1 = 0;
 	m_iTime = 60;
 	m_iDiamonds = 10;
-	
 }
 
 C_Editor::~C_Editor()
@@ -172,7 +171,7 @@ bool C_Editor::InitInstance()
 
 	bool bTest = m_pGraph->SetMode(DEFAULT_WINDOW_W, DEFAULT_WINDOW_H, false, true);
 	if (!bTest) {
-		ERROR_MSG("Error initializing SDL2");
+		ERROR_MSG("Error initializing SDL3");
 		return false;
 	}
 	m_pGraph->SetWindowTitle(PROGRAM_TITLE);
