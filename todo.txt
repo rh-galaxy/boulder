@@ -104,6 +104,6 @@ Change log:
  * version 2.00
  20261217
  * bugfix that affected falling objects on linux
- * version 2.00
+ * version 2.01
 
 --------------------------------------------------------------------------------------
