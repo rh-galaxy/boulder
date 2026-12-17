@@ -104,6 +104,7 @@ static const int ANIM_MOVE_UP = 4;
 static const int ANIM_MOVE_DOWN_DELAY = 5;
 static const int ANIM_PUSH_LEFT = 6;
 static const int ANIM_PUSH_RIGHT = 7;
+static const int ANIM_IDLE_IMPATIENT = 8;
 static const int ANIM_SLIP_LEFT = 10;
 static const int ANIM_SLIP_RIGHT = 11;
 static const int ANIM_MOVE_DOWN_INMUD = 14;

@@ -66,6 +66,7 @@ public:
 	int m_iDefaultAnim;
 	bool m_bPreDraw;
 	double m_dMoveDelayTime;
+	double m_dIdle2DelayTime;
 
 	static void ResetSoundTimeouts() {
 		s_dTimeSinceExplosionSound = 1000;

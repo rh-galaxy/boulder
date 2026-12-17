@@ -105,5 +105,8 @@ Change log:
  20261217
  * bugfix that affected falling objects on linux
  * version 2.01
+ 20261218
+ * new player graphics, he is known as Rockford
+ * version 2.02
 
 --------------------------------------------------------------------------------------

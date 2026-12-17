@@ -594,9 +594,9 @@
 *TILE 0x00A0
    *FILE    "tileset.tga"
    *XY      0 352
-   *NFRAMES 26
+   *NFRAMES 30
    *TRANSP  0 0 0 0
-   *ANIMATIONS 12
+   *ANIMATIONS 13
      *ANIMNUMBER    0        //IDLE/DEFAULT
       *ORDER         1
       *FRAMETIME     240
@@ -679,6 +679,11 @@
       *USEFRAMEOFFSET 1  CLIPINCLUSIVE
       *FRAMEOFFSET_X 0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
       *FRAMEOFFSET_Y 0   2   4   6   8   10  12  14  16  18  20  22  24  26  28  30
+     *ANIMNUMBER    8        //IDLE2 Stamping Foot
+      *ORDER         1
+      *FRAMETIME     140
+      *FRAMESEQUENCE 0 0 0 0 0 0 0 0 0 0 26 27 27 28 27 27 26 27 27 28 27 27
+      *USEFRAMEOFFSET 0
 
 //EXIT CLOSED
 *TILE 0x00A1

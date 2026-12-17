@@ -101,6 +101,7 @@ C_Object::C_Object(C_TileHandler* pTileHandler, int iObjNumber, int iObjParam, i
 
 	m_dTimeIntoAnim = 0.0;
 	m_stAnimOffset.x = m_stAnimOffset.y = 0;
+	m_dIdle2DelayTime = 0.0;
 
 	m_dMoveDelayTime = 0.0;
 	m_bToBeDeleted = false;
@@ -859,7 +860,7 @@ int C_Object::Update(double dTime)
 							if (iX != m_iWorldPosX && !pDestObj->m_bMoving) { //can only push horizontaly, and nonmoving objects
 								int i2X = m_iWorldPosX + (2 * iDeltaX);
 								if ((m_pParent->GetObject(i2X, m_iWorldPosY)->m_iObjProperties & TYPE_REPLACABLE) != 0
-									&& ((m_pParent->GetObject(iX, m_iWorldPosY + 1)->m_iObjProperties & TYPE_REPLACABLE) == 0)) { //can be pushed?
+								 && ((m_pParent->GetObject(iX, m_iWorldPosY + 1)->m_iObjProperties & TYPE_REPLACABLE) == 0)) { //can be pushed?
 									m_pParent->ActionMove(iX, m_iWorldPosY, i2X, m_iWorldPosY, iAnimation + 4, -1); //move pushable
 									m_pParent->ActionMove(m_iWorldPosX, m_iWorldPosY, iX, m_iWorldPosY, iAnimation + 4, -1); //move player
 								}
@@ -881,6 +882,14 @@ int C_Object::Update(double dTime)
 								}
 							}
 						}
+					}
+					m_dIdle2DelayTime = 0.0;
+				}
+				else {
+					m_dIdle2DelayTime -= dTime;
+					if (m_dIdle2DelayTime < -8000.0) {
+						C_Object* pDestObj = m_pParent->GetObject(m_iWorldPosX, m_iWorldPosY);
+						pDestObj->m_iCurAnim = ANIM_IDLE_IMPATIENT;
 					}
 				}
 			}
