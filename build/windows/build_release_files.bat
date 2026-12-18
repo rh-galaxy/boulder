@@ -16,7 +16,7 @@ REM path setup
 
 REM normally the 2 lines below is the only things that need editing
 SET sevenzip="c:\Program Files\7-Zip\7z.exe"
-SET ver=2.02
+SET ver=2.03
 
 SET dest_path=..\..\release_packages
 SET path_source=%dest_path%\boulder_%ver%_src

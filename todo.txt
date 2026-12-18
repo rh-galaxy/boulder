@@ -12,9 +12,7 @@ More levels
 
 Improvements
  * Improvements to tileset
- * Switch the player anims to an animal known as Rockford
-   * Add new idle animation where he is intolerant and stamping with his foot
-     as well as blinking with his Eyes. Use AI for this?
+ * Add lighting from the top left angle to the Rockford character
  * Sound for amoeba enemy moving
 
  * Make zoom possible (75%, 100%, 150%, 200%)?
@@ -108,5 +106,8 @@ Change log:
  20261218
  * new player graphics, he is known as Rockford
  * version 2.02
+ 20261218
+ * fixes to tileset
+ * version 2.03
 
 --------------------------------------------------------------------------------------
