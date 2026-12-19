@@ -16,6 +16,7 @@ TARGET_ARCH = $(shell uname -m)
 #setup
 
 CC = g++
+PKG_CONFIG ?= pkg-config
 COMPILERFLAGS = -Wall
 
 ifeq ($(TARGET_OS),Linux)
