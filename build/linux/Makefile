@@ -19,7 +19,7 @@ CC = g++
 COMPILERFLAGS = -Wall
 
 ifeq ($(TARGET_OS),Linux)
- LDFLAGS_PLAIN = -lpthread
+ LDFLAGS_PLAIN = -lpthread $(LD_FLAGS)
  ifeq ($(TARGET_ARCH),x86_64)
   LD_LIBSDL = ../../lib/linux_x64/libSDL3.so.0
   EXE_PATH = ../../exe/linux_x64/
