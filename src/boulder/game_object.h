@@ -66,7 +66,7 @@ public:
 	int m_iDefaultAnim;
 	bool m_bPreDraw;
 	double m_dMoveDelayTime;
-	double m_dIdle2DelayTime;
+	double m_dIdle2DelayTime; //only used for player object starting ANIM_IDLE_IMPATIENT
 
 	static void ResetSoundTimeouts() {
 		s_dTimeSinceExplosionSound = 1000;

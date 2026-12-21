@@ -65,7 +65,7 @@ bool C_Resource::SetFilename(const char* szFilename, const char* szResname)
 			uint8_t iNameLength = 0;
 			fread(&iNameLength, 1, 1, m_pFileHandle);
 			memset(szName, 0, sizeof(szName));
-			fread(szName, iNameLength, 1, m_pFileHandle);
+			fread(szName, 1, iNameLength, m_pFileHandle);
 			fread(&m_iFileStart, 4, 1, m_pFileHandle);
 			if(fread(&m_iFileSize, 4, 1, m_pFileHandle)!=1) break;
 			if(strcmp(szName, szFilename)==0) {

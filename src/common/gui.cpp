@@ -49,6 +49,8 @@ C_GUI::C_GUI()
 	int w, h;
 	char szFile[MAX_PATH];
 
+	m_iScrOffsX = m_iScrOffsY = 0;
+
 	m_pGraph = C_GraphWrapper::GetGraphWrapperObject();
 	m_pInput = C_Control::GetControlObject();
 
@@ -153,6 +155,7 @@ bool C_GUI::LoadTemplate(char *szFile, char *szResource, int iScrOffsX, int iScr
 {
 	char szLine[512], szCommand[128];
 
+	int r;
 	bool bObjBegun = false;
 	bool bColorSet[3] = {false,false,false};
 	bool bTextColorSet = false;
@@ -184,7 +187,7 @@ bool C_GUI::LoadTemplate(char *szFile, char *szResource, int iScrOffsX, int iScr
 				if(strcmp(szCommand, "*BACKGROUND") == 0) {
 					memset(&stObject, 0, sizeof(stObject)); //reset to default
 					stObject.iType = TYPE_BK;
-					sscanf(szLine, "%s %d", szCommand, &stObject.iID);
+					r = sscanf(szLine, "%s %d", szCommand, &stObject.iID);
 					bObjBegun = true;
 					continue;
 				}
@@ -192,7 +195,7 @@ bool C_GUI::LoadTemplate(char *szFile, char *szResource, int iScrOffsX, int iScr
 				if(strcmp(szCommand, "*BUTTON") == 0) {
 					memset(&stObject, 0, sizeof(stObject)); //reset to default
 					stObject.iType = TYPE_BUTTON;
-					sscanf(szLine, "%s %d", szCommand, &stObject.iID);
+					r = sscanf(szLine, "%s %d", szCommand, &stObject.iID);
 					bObjBegun = true;
 					continue;
 				}
@@ -200,7 +203,7 @@ bool C_GUI::LoadTemplate(char *szFile, char *szResource, int iScrOffsX, int iScr
 				if(strcmp(szCommand, "*EDIT") == 0) {
 					memset(&stObject, 0, sizeof(stObject)); //reset to default
 					stObject.iType = TYPE_EDIT;
-					sscanf(szLine, "%s %d", szCommand, &stObject.iID);
+					r = sscanf(szLine, "%s %d", szCommand, &stObject.iID);
 					bObjBegun = true;
 					continue;
 				}
@@ -208,7 +211,7 @@ bool C_GUI::LoadTemplate(char *szFile, char *szResource, int iScrOffsX, int iScr
 				if(strcmp(szCommand, "*CHECK") == 0) {
 					memset(&stObject, 0, sizeof(stObject)); //reset to default
 					stObject.iType = TYPE_CHECK;
-					sscanf(szLine, "%s %d", szCommand, &stObject.iID);
+					r = sscanf(szLine, "%s %d", szCommand, &stObject.iID);
 					bObjBegun = true;
 					continue;
 				}
@@ -216,7 +219,7 @@ bool C_GUI::LoadTemplate(char *szFile, char *szResource, int iScrOffsX, int iScr
 				if(strcmp(szCommand, "*LIST") == 0) {
 					memset(&stObject, 0, sizeof(stObject)); //reset to default
 					stObject.iType = TYPE_LIST;
-					sscanf(szLine, "%s %d", szCommand, &stObject.iID);
+					r = sscanf(szLine, "%s %d", szCommand, &stObject.iID);
 					bObjBegun = true;
 					continue;
 				}
@@ -224,7 +227,7 @@ bool C_GUI::LoadTemplate(char *szFile, char *szResource, int iScrOffsX, int iScr
 				if(strcmp(szCommand, "*STATIC") == 0) {
 					memset(&stObject, 0, sizeof(stObject)); //reset to default
 					stObject.iType = TYPE_STATIC;
-					sscanf(szLine, "%s %d", szCommand, &stObject.iID);
+					r = sscanf(szLine, "%s %d", szCommand, &stObject.iID);
 					bObjBegun = true;
 					continue;
 				}
@@ -232,39 +235,39 @@ bool C_GUI::LoadTemplate(char *szFile, char *szResource, int iScrOffsX, int iScr
 				//... more obj types here
 
 				if(strcmp(szCommand, "*COLORDISABLED") == 0) {
-					sscanf(szLine, "%s %f %f %f %f", szCommand, &stObject.stCol[STATE_DISABLED].r,
+					r = sscanf(szLine, "%s %f %f %f %f", szCommand, &stObject.stCol[STATE_DISABLED].r,
 						&stObject.stCol[STATE_DISABLED].g, &stObject.stCol[STATE_DISABLED].b, &stObject.stCol[STATE_DISABLED].a);
 					bColorSet[STATE_DISABLED] = true;
 					continue;
 				}
 				if(strcmp(szCommand, "*COLORENABLED") == 0) {
-					sscanf(szLine, "%s %f %f %f %f", szCommand, &stObject.stCol[STATE_ENABLED].r,
-					&stObject.stCol[STATE_ENABLED].g, &stObject.stCol[STATE_ENABLED].b, &stObject.stCol[STATE_ENABLED].a);
+					r = sscanf(szLine, "%s %f %f %f %f", szCommand, &stObject.stCol[STATE_ENABLED].r,
+						&stObject.stCol[STATE_ENABLED].g, &stObject.stCol[STATE_ENABLED].b, &stObject.stCol[STATE_ENABLED].a);
 					bColorSet[STATE_ENABLED] = true;
 					continue;
 				}
 				if(strcmp(szCommand, "*COLORHIGHLIGHT") == 0) {
-					sscanf(szLine, "%s %f %f %f %f", szCommand, &stObject.stCol[STATE_ACTIVE].r,
-					&stObject.stCol[STATE_ACTIVE].g, &stObject.stCol[STATE_ACTIVE].b, &stObject.stCol[STATE_ACTIVE].a);
+					r = sscanf(szLine, "%s %f %f %f %f", szCommand, &stObject.stCol[STATE_ACTIVE].r,
+						&stObject.stCol[STATE_ACTIVE].g, &stObject.stCol[STATE_ACTIVE].b, &stObject.stCol[STATE_ACTIVE].a);
 					bColorSet[STATE_ACTIVE] = true;
 					continue;
 				}
 				if(strcmp(szCommand, "*COLORTEXT") == 0) {
-					sscanf(szLine, "%s %f %f %f %f", szCommand, &stObject.stTextCol.r, &stObject.stTextCol.g,
-					&stObject.stTextCol.b, &stObject.stTextCol.a);
+					r = sscanf(szLine, "%s %f %f %f %f", szCommand, &stObject.stTextCol.r, &stObject.stTextCol.g,
+						&stObject.stTextCol.b, &stObject.stTextCol.a);
 					bTextColorSet = true;
 					continue;
 				}
 				if(strcmp(szCommand, "*COLORSELECTION") == 0) {
-					sscanf(szLine, "%s %f %f %f %f", szCommand, &stObject.stSelectCol.r, &stObject.stSelectCol.g,
-					&stObject.stSelectCol.b, &stObject.stSelectCol.a);
+					r = sscanf(szLine, "%s %f %f %f %f", szCommand, &stObject.stSelectCol.r, &stObject.stSelectCol.g,
+						&stObject.stSelectCol.b, &stObject.stSelectCol.a);
 					bSelectionColorSet = true;
 					continue;
 				}
 
 				if(strcmp(szCommand, "*RECT") == 0) {
-					sscanf(szLine, "%s %d %d %d %d", szCommand, &stObject.stRect.x, &stObject.stRect.y,
-					&stObject.stRect.width, &stObject.stRect.height);
+					r = sscanf(szLine, "%s %d %d %d %d", szCommand, &stObject.stRect.x, &stObject.stRect.y,
+						&stObject.stRect.width, &stObject.stRect.height);
 					stObject.stRect.x += iScrOffsX;
 					stObject.stRect.y += iScrOffsY;
 					continue;
@@ -276,51 +279,51 @@ bool C_GUI::LoadTemplate(char *szFile, char *szResource, int iScrOffsX, int iScr
 					continue;
 					}
 				if(strcmp(szCommand, "*MAXTEXT") == 0) {
-					sscanf(szLine, "%s %d", szCommand, &stObject.iMaxText);
+					r = sscanf(szLine, "%s %d", szCommand, &stObject.iMaxText);
 					bMaxTextSet = true;
 					continue;
 				}
 
 				if(strcmp(szCommand, "*ONLYNUMBERS") == 0) {
-					sscanf(szLine, "%s %d", szCommand, &stObject.bOnlyNumbers);
+					r = sscanf(szLine, "%s %d", szCommand, &stObject.bOnlyNumbers);
 					continue;
 				}
 				if(strcmp(szCommand, "*ONLYEMAIL") == 0) {
-					sscanf(szLine, "%s %d", szCommand, &stObject.bOnlyEmail);
+					r = sscanf(szLine, "%s %d", szCommand, &stObject.bOnlyEmail);
 					continue;
 				}
 				if (strcmp(szCommand, "*PWMASK") == 0) {
-					sscanf(szLine, "%s %d", szCommand, &stObject.bIsPassWord);
+					r = sscanf(szLine, "%s %d", szCommand, &stObject.bIsPassWord);
 					continue;
 				}
 
 				if(strcmp(szCommand, "*STICKY") == 0) {
-					sscanf(szLine, "%s %d", szCommand, &stObject.bSticky);
+					r = sscanf(szLine, "%s %d", szCommand, &stObject.bSticky);
 					continue;
 				}
 
 				if(strcmp(szCommand, "*CHECKED") == 0) {
-					sscanf(szLine, "%s %d", szCommand, &stObject.bChecked);
+					r = sscanf(szLine, "%s %d", szCommand, &stObject.bChecked);
 					continue;
 				}
 
 				if(strcmp(szCommand, "*COLUMNS") == 0) {
-					sscanf(szLine, "%s %d %d %d %d %d", szCommand, &stObject.iListColumns,
-					&stObject.iListColumnW[0], &stObject.iListColumnW[1], &stObject.iListColumnW[2], &stObject.iListColumnW[3]);
+					r = sscanf(szLine, "%s %d %d %d %d %d", szCommand, &stObject.iListColumns,
+						&stObject.iListColumnW[0], &stObject.iListColumnW[1], &stObject.iListColumnW[2], &stObject.iListColumnW[3]);
 					stObject.iLastColumnWOriginal = stObject.iListColumnW[stObject.iListColumns-1]; //saved for vertical scrollbar mod
 					continue;
 				}
 
 				if(strcmp(szCommand, "*SELECTION") == 0) {
 					int iValue;
-					sscanf(szLine, "%s %d", szCommand, &iValue);
+					r = sscanf(szLine, "%s %d", szCommand, &iValue);
 					stObject.bListHasSelection = (iValue!=0);
 					continue;
 				}
 
 				//must be last info in current object
 				if(strcmp(szCommand, "*STATE") == 0) {
-					sscanf(szLine, "%s %d", szCommand, &stObject.iState);
+					r = sscanf(szLine, "%s %d", szCommand, &stObject.iState);
 
 					for(int i=0; i<3; i++) {
 						if(!bColorSet[i]) {

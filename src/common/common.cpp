@@ -65,7 +65,7 @@ C_Thread::C_Thread(THREADTYPE pThread, void *pParam)
 {
 #ifdef WIN32
 	m_hThread = CreateThread(NULL, NULL, pThread, pParam, NULL, NULL);
-	SetThreadPriority(m_hThread, THREAD_PRIORITY_NORMAL);
+	if(m_hThread) SetThreadPriority(m_hThread, THREAD_PRIORITY_NORMAL);
 #else
 	pthread_attr_t stAttr;
 	pthread_attr_init(&stAttr);

@@ -109,5 +109,10 @@ Change log:
  20261218
  * fixes to tileset
  * version 2.03
+ 20261221
+ * merge pull requests for Makefile, and init code for Linux
+ * minor changes to remove warnings
+ * fix build for mac and linux, links in fs not working in zip
+ * version 2.04
 
 --------------------------------------------------------------------------------------
