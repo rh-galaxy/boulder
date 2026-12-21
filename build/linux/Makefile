@@ -109,7 +109,9 @@ install:
 	mkdir -p $(EXE_PATH)
 	cp ./boulder   $(EXE_PATH)
 	cp ./mapeditor  $(EXE_PATH)
+ifneq ($(LD_LIBSDL),./boulder)
 	cp $(LD_LIBSDL) $(EXE_PATH)libSDL3.so.0
+endif
 
 #########
 #private
