@@ -29,7 +29,7 @@ ifeq ($(TARGET_OS),Linux)
   EXE_PATH = ../../exe/linux_x86/
   LDFLAGS_GFX += -L../../lib/linux_x86 -lSDL3 '-Wl,-R,$$ORIGIN/.'
  else
-  LD_LIBSDL = ./boulder
+  LD_LIBSDL = NO_COPY
   EXE_PATH = ../../exe/linux/
   LDFLAGS_GFX += -lSDL3
  endif
@@ -109,7 +109,7 @@ install:
 	mkdir -p $(EXE_PATH)
 	cp ./boulder   $(EXE_PATH)
 	cp ./mapeditor  $(EXE_PATH)
-ifneq ($(LD_LIBSDL),./boulder)
+ifneq ($(LD_LIBSDL),NO_COPY)
 	cp $(LD_LIBSDL) $(EXE_PATH)libSDL3.so.0
 endif
 
