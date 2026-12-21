@@ -16,17 +16,16 @@ TARGET_ARCH = $(shell uname -m)
 #setup
 
 CXX = g++
-PKG_CONFIG ?= pkg-config
 COMPILERFLAGS = -Wall
 
 ifeq ($(TARGET_OS),Linux)
  LDFLAGS_PLAIN = -lpthread $(LD_FLAGS)
  ifeq ($(TARGET_ARCH),x86_64)
-  LD_LIBSDL = ../../lib/linux_x64/libSDL3.so.0
+  LD_LIBSDL = ../../lib/linux_x64/libSDL3.so
   EXE_PATH = ../../exe/linux_x64/
   LDFLAGS_GFX += -L../../lib/linux_x64 -lSDL3 '-Wl,-R,$$ORIGIN/.'
  else ifeq ($(TARGET_ARCH),i686)
-  LD_LIBSDL = ../../lib/linux_x86/libSDL3.so.0
+  LD_LIBSDL = ../../lib/linux_x86/libSDL3.so
   EXE_PATH = ../../exe/linux_x86/
   LDFLAGS_GFX += -L../../lib/linux_x86 -lSDL3 '-Wl,-R,$$ORIGIN/.'
  else
@@ -110,7 +109,7 @@ install:
 	mkdir -p $(EXE_PATH)
 	cp ./boulder   $(EXE_PATH)
 	cp ./mapeditor  $(EXE_PATH)
-	cp $(LD_LIBSDL) $(EXE_PATH)
+	cp $(LD_LIBSDL) $(EXE_PATH)libSDL3.so.0
 
 #########
 #private
