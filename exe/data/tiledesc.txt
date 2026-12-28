@@ -700,7 +700,7 @@
    *NFRAMES 3
    *TRANSP  0 0 0 0
    *ANIMATIONS 1
-     *ANIMNUMBER    0        //TEAM0
+     *ANIMNUMBER    0
       *ORDER         1
       *FRAMETIME     150
       *FRAMESEQUENCE 0 1 2 1

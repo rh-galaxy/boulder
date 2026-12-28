@@ -587,7 +587,7 @@ void C_Object::Hit(C_Object* pHitBy, bool bMoveHitBy, int iMoveAnim)
 		}
 		//}
 	}
-				   break;
+	break;
 	case OBJ_MUD: {
 		if (iObjNum == OBJ_STONE && m_iObjParam < 1) {
 			m_pParent->ActionReplace(x, y, OBJ_EMPTY, ANIM_IDLE, ANIM_MOVE_DOWN_INMUD);
@@ -595,12 +595,12 @@ void C_Object::Hit(C_Object* pHitBy, bool bMoveHitBy, int iMoveAnim)
 			m_iObjParam = 1;
 		}
 	}
-				break;
+	break;
 	case OBJ_LAVA: {
 		m_pParent->ActionReplace(x, y, OBJ_EMPTY, ANIM_IDLE, ANIM_MOVE_DOWN_INLAVA);
 		SetLavaSplash();
 	}
-				 break;
+	break;
 	case OBJ_DIAM_MAKER: {
 		if (m_iObjParam == 0) { //can take objects (unstarted or empty)
 			if (iObjNum == OBJ_STONE || iObjNum == OBJ_DIAM_RED || iObjNum == OBJ_DIAM_BLUE) {
@@ -611,7 +611,7 @@ void C_Object::Hit(C_Object* pHitBy, bool bMoveHitBy, int iMoveAnim)
 			}
 		}
 	}
-					   break;
+	break;
 	}
 
 	if ((m_iObjProperties & TYPE_ENEMY) != 0) {
@@ -638,6 +638,15 @@ int C_Object::Update(double dTime)
 		m_pPrevObj = NULL; //remove prevobject
 		if (m_pNextObj != NULL) {
 			ReplaceByNext();
+
+			//play sound for the new object
+			if (m_iObjNumber == OBJ_EXPLOSION) {
+				if (m_iDefaultAnim == ANIM_EXPLOSION_SNAP)
+					C_Object::PlaySoundVolPan(SOUND_EXPLOSION_SNAP, m_iWorldPosX, m_iWorldPosY);
+				if (m_iDefaultAnim == ANIM_EXPLOSION_FIRE)
+					C_Object::PlaySoundVolPan(SOUND_EXPLOSION_FIRE, m_iWorldPosX, m_iWorldPosY);
+			}
+
 			if (m_iObjNumber == OBJ_BOMB) { //replaced by a bomb, explode immediatly
 				m_pParent->ActionExplode3x3(m_iWorldPosX, m_iWorldPosY);
 				return 0;
@@ -678,9 +687,9 @@ int C_Object::Update(double dTime)
 							m_pParent->m_iScore += 25; //all enemies are worth 25 points
 							if (pObject->m_iObjParam == 0) m_pParent->ActionMoveAndDestroyBoth(m_iWorldPosX, m_iWorldPosY, m_iWorldPosX, m_iWorldPosY + 1, ANIM_MOVE_DOWN, ANIM_CURRENTANIMNORESET, ANIM_EXPLOSION_FIRE);
 							else m_pParent->ActionExplodeInto(m_iWorldPosX, m_iWorldPosY + 1, pObject->m_iObjParam, ANIM_EXPLOSION_SHORT);
-							return 0;
 						}
 						else pObject->Hit(this, true, ANIM_MOVE_DOWN);
+						return 0;
 					}
 				}
 			}
@@ -903,8 +912,8 @@ int C_Object::Update(double dTime)
 		}
 		//always move viewpos
 		if (m_pParent) {
-			iX = (int)(((m_iWorldPosX + 0.5) * m_pParent->m_iTileSize + m_stAnimOffset.x) - (m_pParent->m_stViewRect.width / 2));
-			iY = (int)(((m_iWorldPosY + 0.5) * m_pParent->m_iTileSize + m_stAnimOffset.y) - (m_pParent->m_stViewRect.height / 2));
+			iX = (int)(((m_iWorldPosX + 0.5) * m_pParent->m_iTileSize + m_stAnimOffset.x) - (m_pParent->m_stViewRect.width / 2.0));
+			iY = (int)(((m_iWorldPosY + 0.5) * m_pParent->m_iTileSize + m_stAnimOffset.y) - (m_pParent->m_stViewRect.height / 2.0));
 			m_pParent->MoveAbsolute(iX, iY);
 			C_Object::s_stListenerPos.x = m_iWorldPosX; C_Object::s_stListenerPos.y = m_iWorldPosY;
 		}

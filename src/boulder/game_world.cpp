@@ -537,7 +537,8 @@ void C_World::ActionMoveAndDestroyBoth(int x, int y, int x2, int y2, int iAnim, 
 		delete oPrevObj;
 	}
 
-	C_Object::PlaySoundVolPan(iExplosionAnim == ANIM_EXPLOSION_SNAP ? SOUND_EXPLOSION_SNAP : SOUND_EXPLOSION_FIRE, x2, y2);
+	//we want sound to play after move at the explosion, done in C_Object::Update()
+	//C_Object::PlaySoundVolPan(iExplosionAnim == ANIM_EXPLOSION_SNAP ? SOUND_EXPLOSION_SNAP : SOUND_EXPLOSION_FIRE, x2, y2);
 }
 
 void C_World::ActionExplode3x3(int x, int y)
