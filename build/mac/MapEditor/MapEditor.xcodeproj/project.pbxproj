@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		384E561130CFF3D0001D69C7 /* SDL3.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384E561030CFF3D0001D69C7 /* SDL3.xcframework */; };
+		381EB63430E4059E00E7BB58 /* SDL3.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 381EB63330E4059E00E7BB58 /* SDL3.xcframework */; };
 		387889D32B83A08E0017E291 /* editor_world.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 387889D12B83A08E0017E291 /* editor_world.cpp */; };
 		387889D42B83A08E0017E291 /* editor_object.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 387889D22B83A08E0017E291 /* editor_object.cpp */; };
 		38788A1B2B83D3FB0017E291 /* editor128.icns in Resources */ = {isa = PBXBuildFile; fileRef = 38788A1A2B83D3FB0017E291 /* editor128.icns */; };
@@ -98,7 +98,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		384E561030CFF3D0001D69C7 /* SDL3.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = SDL3.xcframework; path = ../../../lib/mac/SDL3.xcframework; sourceTree = "<group>"; };
+		381EB63330E4059E00E7BB58 /* SDL3.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = SDL3.xcframework; path = ../../../lib/mac/SDL3.xcframework; sourceTree = "<group>"; };
 		387889752B83A0040017E291 /* arial-14.tga */ = {isa = PBXFileReference; lastKnownFileType = file; path = "arial-14.tga"; sourceTree = "<group>"; };
 		387889762B83A0040017E291 /* arial-14.fnt */ = {isa = PBXFileReference; lastKnownFileType = file; path = "arial-14.fnt"; sourceTree = "<group>"; };
 		387889772B83A0040017E291 /* arial-16.tga */ = {isa = PBXFileReference; lastKnownFileType = file; path = "arial-16.tga"; sourceTree = "<group>"; };
@@ -188,7 +188,7 @@
 				38FC5BCE29D82D1200F614B6 /* Carbon.framework in Frameworks */,
 				38FC5BDA29D82D8000F614B6 /* QuartzCore.framework in Frameworks */,
 				EA81236314E298D2001EFFD8 /* IOKit.framework in Frameworks */,
-				384E561130CFF3D0001D69C7 /* SDL3.xcframework in Frameworks */,
+				381EB63430E4059E00E7BB58 /* SDL3.xcframework in Frameworks */,
 				EA1CC52D149A776A00B64424 /* Cocoa.framework in Frameworks */,
 				38FC5BCA29D82CF400F614B6 /* AVFoundation.framework in Frameworks */,
 				38FC5BC029D82C3700F614B6 /* GameController.framework in Frameworks */,
@@ -231,7 +231,7 @@
 		EA1CC52B149A776A00B64424 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				384E561030CFF3D0001D69C7 /* SDL3.xcframework */,
+				381EB63330E4059E00E7BB58 /* SDL3.xcframework */,
 				38FC5BD929D82D8000F614B6 /* QuartzCore.framework */,
 				38FC5BD729D82D6900F614B6 /* Metal.framework */,
 				38FC5BD529D82D5500F614B6 /* ForceFeedback.framework */,
@@ -484,7 +484,7 @@
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
+				COPY_PHASE_STRIP = YES;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -492,6 +492,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PREPROCESSOR_DEFINITIONS = (
@@ -540,11 +541,12 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = YES;
 				DEAD_CODE_STRIPPING = YES;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEBUG_INFORMATION_FORMAT = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;

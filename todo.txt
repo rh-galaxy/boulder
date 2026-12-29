@@ -114,5 +114,9 @@ Change log:
  * minor changes to remove warnings
  * fix build for mac and linux, links in fs not working in zip
  * version 2.04
+ 20261229
+ * fix sound sync for two sounds
+ * fix for mac build
+ * version 2.05
 
 --------------------------------------------------------------------------------------

@@ -6,9 +6,7 @@
 	<array>
 		<dict>
 			<key>BinaryPath</key>
-			<string>SDL3.framework/Versions/A/SDL3</string>
-			<key>DebugSymbolsPath</key>
-			<string>dSYMs</string>
+			<string>SDL3.framework/SDL3</string>
 			<key>LibraryIdentifier</key>
 			<string>macos-arm64_x86_64</string>
 			<key>LibraryPath</key>

@@ -7,8 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		381EB63630E405AB00E7BB58 /* SDL3.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 381EB63530E405AB00E7BB58 /* SDL3.xcframework */; };
 		38321FF32BA6146E0047C437 /* level23.map in CopyFiles */ = {isa = PBXBuildFile; fileRef = 38321FF22BA614420047C437 /* level23.map */; };
-		384E561330CFF3D9001D69C7 /* SDL3.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384E561230CFF3D9001D69C7 /* SDL3.xcframework */; };
 		387889E62B83A13F0017E291 /* game_world.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 387889E02B83A13F0017E291 /* game_world.cpp */; };
 		387889E72B83A13F0017E291 /* hiscorelist.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 387889E22B83A13F0017E291 /* hiscorelist.cpp */; };
 		387889E82B83A13F0017E291 /* game_object.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 387889E32B83A13F0017E291 /* game_object.cpp */; };
@@ -202,8 +202,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		381EB63530E405AB00E7BB58 /* SDL3.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = SDL3.xcframework; path = ../../../lib/mac/SDL3.xcframework; sourceTree = "<group>"; };
 		38321FF22BA614420047C437 /* level23.map */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = "sourcecode.module-map"; path = level23.map; sourceTree = "<group>"; };
-		384E561230CFF3D9001D69C7 /* SDL3.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = SDL3.xcframework; path = ../../../lib/mac/SDL3.xcframework; sourceTree = "<group>"; };
 		387889812B83A0590017E291 /* tileset.tga */ = {isa = PBXFileReference; lastKnownFileType = file; path = tileset.tga; sourceTree = "<group>"; };
 		387889822B83A0590017E291 /* level01.map */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = "sourcecode.module-map"; path = level01.map; sourceTree = "<group>"; };
 		387889842B83A0590017E291 /* explosion.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = explosion.wav; sourceTree = "<group>"; };
@@ -349,7 +349,7 @@
 				38FC5BEA29D82E1800F614B6 /* Carbon.framework in Frameworks */,
 				38FC5BF629D82E5F00F614B6 /* QuartzCore.framework in Frameworks */,
 				EA84938E14E189D5001A6D49 /* IOKit.framework in Frameworks */,
-				384E561330CFF3D9001D69C7 /* SDL3.xcframework in Frameworks */,
+				381EB63630E405AB00E7BB58 /* SDL3.xcframework in Frameworks */,
 				EA1CC0571499301000B64424 /* Cocoa.framework in Frameworks */,
 				38FC5BE629D82E0000F614B6 /* AVFoundation.framework in Frameworks */,
 				38FC5BDE29D82DCF00F614B6 /* CoreHaptics.framework in Frameworks */,
@@ -392,7 +392,7 @@
 		EA1CC0551499301000B64424 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				384E561230CFF3D9001D69C7 /* SDL3.xcframework */,
+				381EB63530E405AB00E7BB58 /* SDL3.xcframework */,
 				38FC5BF529D82E5F00F614B6 /* QuartzCore.framework */,
 				38FC5BF329D82E5500F614B6 /* Metal.framework */,
 				38FC5BF129D82E4900F614B6 /* ForceFeedback.framework */,
@@ -708,7 +708,7 @@
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
+				COPY_PHASE_STRIP = YES;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -716,6 +716,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PREPROCESSOR_DEFINITIONS = (
@@ -765,11 +766,12 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = YES;
 				DEAD_CODE_STRIPPING = YES;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEBUG_INFORMATION_FORMAT = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
